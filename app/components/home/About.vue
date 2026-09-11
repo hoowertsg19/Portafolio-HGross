@@ -1,6 +1,25 @@
 <script setup lang="ts">
-const { t } = useI18n()
+const { locale, t } = useI18n()
 const { maskReveal, staggerReveal, letterReveal, wordReveal, timelineReveal } = useScrollAnimation()
+
+const cvLinks = computed(() => {
+  const links = {
+    es: {
+      href: '/pdf/Hoowerts_Gross_CV_ES.pdf',
+      download: 'Hoowerts_Gross_CV_ES.pdf',
+      label: t('about.cvSpanish'),
+    },
+    en: {
+      href: '/pdf/Hoowerts_Gross_CV_EN.pdf',
+      download: 'Hoowerts_Gross_CV_EN.pdf',
+      label: t('about.cvEnglish'),
+    },
+  }
+
+  return locale.value === 'es'
+    ? [links.es, links.en]
+    : [links.en, links.es]
+})
 
 // Photo — mask reveal from bottom
 maskReveal('.about-image', 'down')
@@ -26,10 +45,10 @@ timelineReveal('.about-timeline')
     <div class="relative z-10 mx-auto max-w-[1280px] px-4 md:px-8">
       <div class="flex flex-col items-start gap-12 md:flex-row md:gap-10 lg:gap-20">
         <!-- Photo -->
-        <div class="about-image relative w-full aspect-[3/4] md:aspect-auto md:flex-1 md:self-stretch md:min-h-[500px]">
+        <div class="about-image relative aspect-[3/2] w-full md:sticky md:top-28 md:flex-1">
           <HomeAboutPortraitLive
-            src="/images/portrait-about.jpg"
-            alt="Emeric Guyon"
+            src="/images/portrait-about.jpeg"
+            alt="Hoowerts Gross"
           />
         </div>
 
@@ -48,6 +67,31 @@ timelineReveal('.about-timeline')
           <p class="text-base leading-relaxed text-muted-foreground">
             {{ t('about.p3') }}
           </p>
+
+          <!-- Curriculum downloads -->
+          <div class="about-cv rounded-2xl border border-border bg-muted/40 p-5 md:p-6">
+            <span class="text-xs font-semibold uppercase tracking-[0.2em] text-primary">
+              {{ t('about.cvLabel') }}
+            </span>
+            <p class="mt-2 text-sm leading-relaxed text-muted-foreground">
+              {{ t('about.cvDescription') }}
+            </p>
+            <div class="mt-4 flex flex-col gap-3 sm:flex-row">
+              <a
+                v-for="(cv, index) in cvLinks"
+                :key="cv.href"
+                :href="cv.href"
+                :download="cv.download"
+                class="group inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-full px-5 py-2.5 text-center text-xs font-semibold uppercase tracking-[0.12em] transition-colors duration-300"
+                :class="index === 0
+                  ? 'bg-foreground text-background hover:bg-primary hover:text-white'
+                  : 'border border-border text-foreground hover:border-foreground hover:bg-foreground hover:text-background'"
+              >
+                <IconsDownload class="h-4 w-4 shrink-0 transition-transform duration-300 group-hover:translate-y-0.5" />
+                {{ cv.label }}
+              </a>
+            </div>
+          </div>
 
           <!-- Experience timeline -->
           <div class="about-timeline mt-8 border-t border-border pt-8">
