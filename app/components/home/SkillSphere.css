@@ -1,0 +1,277 @@
+.skill-sphere-shell {
+  --sphere-cyan: #a5edf4;
+
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgb(149 190 212 / 25%);
+  border-radius: 28px;
+  background: #080e19;
+  color: #e9f3f8;
+  box-shadow:
+    0 28px 70px -30px rgb(7 17 34 / 65%),
+    0 1px 0 rgb(255 255 255 / 8%) inset;
+}
+
+.skill-sphere-heading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 23px 25px 0;
+  color: #bed1df;
+  font-family: monospace;
+  font-size: 9px;
+  letter-spacing: 0.19em;
+}
+
+.skill-sphere-status {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #b6f7ed;
+  box-shadow: 0 0 10px #67e8d0;
+}
+
+.skill-sphere-edition {
+  margin-left: auto;
+  color: #748495;
+}
+
+.skill-sphere {
+  position: relative;
+  height: 490px;
+  isolation: isolate;
+  touch-action: pan-y;
+  user-select: none;
+  cursor: grab;
+}
+
+.skill-sphere.is-dragging {
+  cursor: grabbing;
+}
+
+.skill-sphere:focus-visible {
+  outline: 1px solid var(--sphere-cyan);
+  outline-offset: -5px;
+}
+
+.skill-sphere-nebula {
+  position: absolute;
+  inset: 5%;
+  background:
+    radial-gradient(ellipse at 27% 36%, rgb(18 151 179 / 17%), transparent 50%),
+    radial-gradient(ellipse at 75% 65%, rgb(104 74 200 / 19%), transparent 48%);
+  filter: blur(20px);
+  pointer-events: none;
+}
+
+.skill-sphere-glass {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 67%;
+  max-width: 326px;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 1px solid rgb(148 221 237 / 19%);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 29% 22%, rgb(154 232 255 / 10%), transparent 35%),
+    radial-gradient(circle at 68% 80%, rgb(133 91 231 / 13%), transparent 45%),
+    radial-gradient(circle at 50% 50%, #0d1f2a80, #050b1650 68%, #8edff21a 99%);
+  box-shadow:
+    inset 8px 4px 24px rgb(112 226 242 / 7%),
+    inset -6px -8px 28px rgb(159 107 242 / 9%),
+    0 0 45px rgb(81 182 219 / 5%);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.skill-sphere-glass span {
+  position: absolute;
+  inset: 5%;
+  border-top: 1px solid rgb(195 245 255 / 28%);
+  border-radius: 50%;
+  transform: rotate(-35deg);
+  filter: blur(0.5px);
+}
+
+.skill-sphere-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.skill-sphere-node {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 0;
+  border-radius: 13px;
+  background: transparent;
+  color: white;
+  opacity: 0;
+  cursor: inherit;
+  will-change: transform, opacity;
+}
+
+.skill-sphere-tile {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgb(160 203 220 / 24%);
+  border-radius: inherit;
+  background: linear-gradient(145deg, #263749ed, #0c1524f5 70%);
+  box-shadow:
+    0 5px 14px rgb(0 0 0 / 25%),
+    inset 0 1px 0 rgb(255 255 255 / 9%);
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.skill-sphere-tile img {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+  opacity: 0.88;
+  pointer-events: none;
+}
+
+.skill-sphere-node.is-active .skill-sphere-tile {
+  border-color: #b7f5ff;
+  box-shadow:
+    0 0 0 4px rgb(124 225 244 / 9%),
+    0 0 30px rgb(97 215 238 / 30%),
+    inset 0 1px 0 rgb(255 255 255 / 22%);
+}
+
+.skill-sphere-node:focus-visible {
+  outline: 2px solid #d5faff;
+  outline-offset: 5px;
+}
+
+.skill-sphere-corner {
+  position: absolute;
+  top: 23px;
+  left: 25px;
+  color: #7992a8;
+  font-family: monospace;
+  font-size: 8px;
+  line-height: 1.9;
+  letter-spacing: 0.13em;
+  pointer-events: none;
+}
+
+.skill-sphere-corner span {
+  display: block;
+  color: #496071;
+  font-size: 7px;
+}
+
+.skill-sphere-toolbar {
+  position: absolute;
+  z-index: 300;
+  right: 22px;
+  bottom: 12px;
+  left: 25px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #93a8bb;
+  font-size: 10px;
+}
+
+.skill-sphere-toolbar > span > span {
+  margin-right: 7px;
+  color: var(--sphere-cyan);
+}
+
+.skill-sphere-toggle {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border: 1px solid #a5edf42b;
+  border-radius: 50%;
+  background: #101d2b;
+  color: #bedee8;
+  cursor: pointer;
+}
+
+.skill-sphere-toggle:hover {
+  border-color: var(--sphere-cyan);
+}
+
+.skill-sphere-toggle:focus-visible {
+  outline: 2px solid var(--sphere-cyan);
+  outline-offset: 3px;
+}
+
+.skill-sphere-caption {
+  position: relative;
+  display: flex;
+  min-height: 99px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin: 0 25px;
+  padding: 20px 0 24px;
+  border-top: 1px solid rgb(156 200 220 / 14%);
+}
+
+.skill-sphere-eyebrow {
+  color: #8aafbf;
+  font-family: monospace;
+  font-size: 9px;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.skill-sphere-caption p {
+  margin: 6px 0 0;
+  font-size: clamp(15px, 2vw, 18px);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+}
+
+.skill-sphere-caption-mark {
+  color: #b9dce5;
+  font-size: 33px;
+  font-weight: 300;
+}
+
+@media (width <= 600px) {
+  .skill-sphere {
+    height: 420px;
+  }
+
+  .skill-sphere-heading {
+    padding-inline: 20px;
+  }
+
+  .skill-sphere-corner {
+    left: 20px;
+  }
+
+  .skill-sphere-caption {
+    margin-inline: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skill-sphere-node {
+    will-change: auto;
+  }
+
+  .skill-sphere-tile {
+    transition: none;
+  }
+}
