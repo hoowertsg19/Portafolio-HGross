@@ -1,14 +1,14 @@
 {
-  "name": "Emeric Guyon — Développeur Fullstack Freelance",
-  "short_name": "Emeric Guyon",
-  "description": "Développeur fullstack freelance à Chambéry. 10+ ans à livrer des apps web et SaaS pour startups et équipes tech. Vue, Nuxt, React, TypeScript.",
+  "name": "Hoowerts Gross — Desarrollador de Software Junior",
+  "short_name": "Hoowerts Gross",
+  "description": "Portafolio de Hoowerts Gross, estudiante de Ingeniería en Sistemas y desarrollador de software junior especializado en aplicaciones web y móviles.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "background_color": "#fafafa",
   "theme_color": "#050505",
   "orientation": "portrait",
-  "lang": "fr-FR",
+  "lang": "es-NI",
   "icons": [
     {
       "src": "/favicon.svg",

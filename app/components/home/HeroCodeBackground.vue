@@ -41,7 +41,7 @@ let subAnimating = false
 let subSplitY = 0 // Y coordinate separating name from subtitle for solid text clipping
 
 // Letter reveal animation state
-const NAME_TEXT = 'EMERIC GUYON'
+const NAME_TEXT = 'HOOWERTS GROSS'
 const ALL_SUB_TEXTS = [
   'FULLSTACK DEVELOPER',
   'PRODUCT-MINDED DEVELOPER',
@@ -119,7 +119,7 @@ function buildMaskUrl(cssW: number, cssH: number) {
   const revealHeight = nameFontSize * 1.2
 
   // Split name into lines for mobile
-  const nameLines = isMobileSplit ? ['EMERIC', 'GUYON'] : [NAME_TEXT]
+  const nameLines = isMobileSplit ? ['HOOWERTS', 'GROSS'] : [NAME_TEXT]
   const nameLine1 = nameLines[0]!
   const nameLine2 = nameLines[1]
 
@@ -186,7 +186,7 @@ function buildMaskUrl(cssW: number, cssH: number) {
       cursorX += charW
       globalCharIdx++
     }
-    // Account for the space between EMERIC and GUYON in the original NAME_TEXT
+    // Account for the space between HOOWERTS and GROSS in the original NAME_TEXT
     if (isMobileSplit && lineIdx === 0) globalCharIdx++ // skip the space
   }
 

@@ -39,7 +39,7 @@ export default defineEventHandler(async (event) => {
   }
 
   const config = useRuntimeConfig()
-  if (!config.resendApiKey) {
+  if (!config.resendApiKey || !config.contactFromEmail) {
     setResponseStatus(event, 500)
     return { ok: false, error: 'network' }
   }
@@ -49,8 +49,8 @@ export default defineEventHandler(async (event) => {
 
   try {
     const result = await resend.emails.send({
-      from: 'Portfolio <hello@emericguyon.com>',
-      to: 'hello@emericguyon.com',
+      from: `Portfolio <${config.contactFromEmail}>`,
+      to: config.contactToEmail,
       replyTo: parsed.data.email,
       subject,
       text,

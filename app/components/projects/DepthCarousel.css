@@ -1,0 +1,268 @@
+.depth-carousel {
+  position: relative;
+  height: 680px;
+  isolation: isolate;
+  touch-action: pan-y;
+  user-select: none;
+  cursor: grab;
+}
+
+.depth-carousel:active {
+  cursor: grabbing;
+}
+
+.depth-carousel:focus-visible {
+  outline: 2px solid currentcolor;
+  outline-offset: 8px;
+  border-radius: 24px;
+}
+
+.depth-carousel-stage {
+  position: absolute;
+  inset: 0 0 84px;
+  perspective: var(--dc-perspective, 1400px);
+  transform-style: preserve-3d;
+}
+
+.depth-carousel-card {
+  position: absolute;
+  top: 50%;
+  left: 44%;
+  width: 440px;
+  height: 560px;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 18%);
+  border-radius: 24px;
+  background: #0b0d12;
+  color: #fff;
+  box-shadow: 0 30px 60px -20px rgb(0 0 0 / 50%);
+  transform: translate(-50%, -50%);
+  will-change: transform, opacity, filter;
+}
+
+.depth-carousel-card:not(:first-child) {
+  opacity: 0;
+}
+
+.depth-carousel-link {
+  display: block;
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+
+.depth-carousel-link:focus-visible {
+  outline: 3px solid var(--dc-accent);
+  outline-offset: -5px;
+  border-radius: 24px;
+}
+
+.depth-carousel-visual {
+  height: 58%;
+  background: radial-gradient(
+    ellipse at center,
+    color-mix(in srgb, var(--dc-accent) 25%, #0b0d12),
+    #0b0d12 75%
+  );
+}
+
+.depth-carousel-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  pointer-events: none;
+}
+
+.depth-carousel-visual.is-mobile {
+  padding: 20px 20px 0;
+  text-align: center;
+}
+
+.depth-carousel-visual.is-mobile img {
+  width: auto;
+  max-width: 100%;
+  margin-inline: auto;
+  object-fit: contain;
+  border-radius: 14px;
+}
+
+.depth-carousel-content {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 54px 28px 26px;
+  background: linear-gradient(transparent, #0b0d12 20%);
+}
+
+.depth-carousel-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+  color: var(--dc-accent);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.depth-carousel-content h3 {
+  margin: 0 0 10px;
+  font-family: var(--font-display, sans-serif);
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+
+.depth-carousel-content p {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  color: rgb(255 255 255 / 72%);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.depth-carousel-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 14px;
+}
+
+.depth-carousel-tags span {
+  padding: 4px 8px;
+  border: 1px solid rgb(255 255 255 / 15%);
+  border-radius: 20px;
+  color: rgb(255 255 255 / 78%);
+  font-size: 10px;
+}
+
+.depth-carousel-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 18px;
+  font-size: 13px;
+}
+
+.depth-carousel-cta span {
+  color: var(--dc-accent);
+  font-size: 24px;
+}
+
+.depth-carousel-navigation {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 20px;
+  border-top: 1px solid color-mix(in srgb, currentcolor 18%, transparent);
+}
+
+.depth-carousel-hint,
+.depth-carousel-count {
+  font-size: 12px;
+  opacity: 0.65;
+}
+
+.depth-carousel-count {
+  font-variant-numeric: tabular-nums;
+}
+
+.depth-carousel-controls,
+.depth-carousel-dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.depth-carousel-controls button {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, currentcolor 22%, transparent);
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.depth-carousel-dots {
+  gap: 0;
+}
+
+.depth-carousel-dots button {
+  width: 30px;
+  border: 0;
+}
+
+.depth-carousel-controls button:hover {
+  background: color-mix(in srgb, currentcolor 10%, transparent);
+}
+
+.depth-carousel-controls button:focus-visible {
+  outline: 2px solid currentcolor;
+  outline-offset: 3px;
+}
+
+.depth-carousel-dots span {
+  width: 7px;
+  height: 7px;
+  border-radius: 10px;
+  background: currentcolor;
+  opacity: 0.3;
+  transition: width 0.25s ease;
+}
+
+.depth-carousel-dots .is-active span {
+  width: 20px;
+  opacity: 1;
+}
+
+@media (width <= 700px) {
+  .depth-carousel {
+    height: calc(80vw + 100px);
+    min-height: 340px;
+  }
+
+  .depth-carousel-stage {
+    bottom: 70px;
+  }
+
+  .depth-carousel-card {
+    left: 40%;
+  }
+
+  .depth-carousel-hint {
+    display: none;
+  }
+
+  .depth-carousel-content p {
+    font-size: 17px;
+  }
+
+  .depth-carousel-meta,
+  .depth-carousel-tags span {
+    font-size: 13px;
+  }
+
+  .depth-carousel-cta {
+    font-size: 17px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .depth-carousel-card {
+    will-change: auto;
+  }
+
+  .depth-carousel-dots span {
+    transition: none;
+  }
+}

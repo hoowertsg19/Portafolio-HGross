@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { projects } from '~/data/projects'
-import ProjectsBento from '~/components/projects/ProjectsBento.vue'
+import DepthCarousel from '~/components/projects/DepthCarousel.vue'
 
 const { t } = useI18n()
 
@@ -20,7 +20,8 @@ const featuredProjects = computed(() => projects.filter(p => p.featured))
       </div>
     </div>
 
-    <!-- Bento grid (responsive: 1 col mobile → 6 cols tablet → 12 cols desktop) -->
-    <ProjectsBento :projects="featuredProjects" />
+    <div class="mx-auto max-w-7xl px-4 pb-20 md:px-8 lg:pb-32">
+      <DepthCarousel :projects="featuredProjects" autoplay />
+    </div>
   </section>
 </template>

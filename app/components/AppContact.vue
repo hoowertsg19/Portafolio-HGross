@@ -30,15 +30,15 @@ animateOnScroll('.contact-location', { y: 20, duration: 0.5, delay: 1.3 })
           </p>
           <div class="contact-socials mt-8 flex flex-col items-start gap-4">
             <a
-              href="mailto:hello@emericguyon.com"
+              href="mailto:howerts19@gmail.com"
               class="group inline-flex items-center gap-3 text-base text-foreground"
               data-cursor-hover
             >
               <IconsMail class="h-[18px] w-[18px] shrink-0 text-foreground" />
-              <span class="underline-grow">hello@emericguyon.com</span>
+              <span class="underline-grow">howerts19@gmail.com</span>
             </a>
             <a
-              href="https://www.linkedin.com/in/emeric-guyon/"
+              href="https://www.linkedin.com/in/hoowerts-gross-558350291"
               target="_blank"
               rel="noopener noreferrer"
               class="group inline-flex items-center gap-3 text-base text-foreground"
@@ -47,7 +47,7 @@ animateOnScroll('.contact-location', { y: 20, duration: 0.5, delay: 1.3 })
               <span class="underline-grow">LinkedIn</span>
             </a>
             <a
-              href="https://github.com/emricooo"
+              href="https://github.com/hoowertsg19"
               target="_blank"
               rel="noopener noreferrer"
               class="group inline-flex items-center gap-3 text-base text-foreground"

@@ -25,6 +25,7 @@ export interface Project {
   role?: string
   stats?: ProjectStat[]
   heroImage?: string
+  isMobile?: boolean
 }
 
 export interface Skill {

@@ -69,7 +69,7 @@ watch(isMenuOpen, (open) => {
 })
 
 onMounted(() => {
-  const sectionIds = ['home', 'about', 'services', 'skills', 'projects', 'clients', 'contact']
+  const sectionIds = ['home', 'about', 'services', 'skills', 'projects', 'contact']
 
   sectionObserver = new IntersectionObserver(
     (entries) => {
@@ -157,7 +157,7 @@ onMounted(() => {
       <!-- Left: logo + nav links -->
       <div class="hidden items-center gap-8 nav:flex">
         <NuxtLink to="/" class="nav-item font-display text-2xl font-bold tracking-tight text-foreground">
-          eg<span class="text-primary transition-colors duration-[2000ms]">.</span>
+          hg<span class="text-primary transition-colors duration-[2000ms]">.</span>
         </NuxtLink>
         <a
           v-for="link in navLinks"
@@ -173,7 +173,7 @@ onMounted(() => {
 
       <!-- Mobile: logo + CTA left -->
       <NuxtLink to="/" class="font-display text-2xl font-bold tracking-tight text-foreground nav:hidden">
-        eg<span class="text-primary transition-colors duration-[2000ms]">.</span>
+        hg<span class="text-primary transition-colors duration-[2000ms]">.</span>
       </NuxtLink>
       <a
         href="#contact"
@@ -189,11 +189,11 @@ onMounted(() => {
         <button
           class="nav-item flex cursor-pointer items-center gap-1 text-sm"
           :aria-label="t('nav.switchLang')"
-          @click="setLocale(locale === 'fr' ? 'en' : 'fr')"
+          @click="setLocale(locale === 'es' ? 'en' : 'es')"
         >
-          <span :class="locale === 'en' ? 'text-foreground underline underline-offset-4' : 'text-muted-foreground'">EN</span>
+          <span :class="locale === 'es' ? 'text-foreground underline underline-offset-4' : 'text-muted-foreground'">ES</span>
           <span class="text-muted-foreground">/</span>
-          <span :class="locale === 'fr' ? 'text-foreground underline underline-offset-4' : 'text-muted-foreground'">FR</span>
+          <span :class="locale === 'en' ? 'text-foreground underline underline-offset-4' : 'text-muted-foreground'">EN</span>
         </button>
         <ThemeToggle
           class="nav-item flex h-8 w-8 cursor-pointer items-center justify-center text-foreground transition-colors duration-300 hover:text-primary"
@@ -264,11 +264,11 @@ onMounted(() => {
       <button
         class="mt-4 flex cursor-pointer items-center gap-2 text-sm"
         :aria-label="t('nav.switchLang')"
-        @click="setLocale(locale === 'fr' ? 'en' : 'fr')"
+        @click="setLocale(locale === 'es' ? 'en' : 'es')"
       >
-        <span :class="locale === 'en' ? 'text-foreground underline underline-offset-4' : 'text-muted-foreground'">EN</span>
+        <span :class="locale === 'es' ? 'text-foreground underline underline-offset-4' : 'text-muted-foreground'">ES</span>
         <span class="text-muted-foreground">/</span>
-        <span :class="locale === 'fr' ? 'text-foreground underline underline-offset-4' : 'text-muted-foreground'">FR</span>
+        <span :class="locale === 'en' ? 'text-foreground underline underline-offset-4' : 'text-muted-foreground'">EN</span>
       </button>
       <ThemeToggle
         class="mt-2 flex h-10 w-10 cursor-pointer items-center justify-center text-foreground transition-colors duration-300 hover:text-primary"

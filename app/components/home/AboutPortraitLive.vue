@@ -5,31 +5,31 @@ const props = defineProps<{
   city?: string
 }>()
 
-const city = computed(() => props.city ?? 'Chambéry')
+const city = computed(() => props.city ?? 'Masaya, Nicaragua')
 const { locale } = useI18n()
 const { scrollTo: lenisScrollTo } = useLenis()
 
-// === Local time in Chambéry — schedules at the next minute boundary so it
+// === Local time in Nicaragua — schedules at the next minute boundary so it
 //     stays accurate even after long sessions or background tabs ===
 const localTime = ref('')
 let nextTickTimeout: ReturnType<typeof setTimeout> | null = null
 
 function updateTime() {
-  localTime.value = new Intl.DateTimeFormat('fr-FR', {
-    timeZone: 'Europe/Paris',
+  localTime.value = new Intl.DateTimeFormat(locale.value === 'es' ? 'es-NI' : 'en-US', {
+    timeZone: 'America/Managua',
     hour: '2-digit',
     minute: '2-digit',
   }).format(new Date())
 }
 
-// === Time-of-day slots (Europe/Paris) ===
+// === Time-of-day slots (America/Managua) ===
 type Slot = 'morning' | 'afternoon' | 'evening' | 'night' | 'weekend'
 const timeSlot = ref<Slot>('afternoon')
 
 function computeSlot(): Slot {
-  const parisNow = new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Paris' }))
-  const hour = parisNow.getHours()
-  const day = parisNow.getDay() // 0 = Sun, 6 = Sat
+  const nicaraguaNow = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Managua' }))
+  const hour = nicaraguaNow.getHours()
+  const day = nicaraguaNow.getDay() // 0 = Sun, 6 = Sat
   if (day === 0 || day === 6) return 'weekend'
   if (hour >= 8 && hour < 12) return 'morning'
   if (hour >= 12 && hour < 18) return 'afternoon'
@@ -46,16 +46,16 @@ function tick() {
   nextTickTimeout = setTimeout(tick, msToNextMinute)
 }
 
-// === Browser language detection (FR vs EN) ===
-const userLang = ref<'fr' | 'en'>('fr')
+// === Browser language detection (ES vs EN) ===
+const userLang = ref<'es' | 'en'>('es')
 function detectLang() {
   // Prefer the i18n locale (user choice via toggle), fallback to browser
-  if (locale.value === 'fr' || locale.value === 'en') {
+  if (locale.value === 'es' || locale.value === 'en') {
     userLang.value = locale.value
     return
   }
   if (typeof navigator !== 'undefined') {
-    userLang.value = navigator.language.toLowerCase().startsWith('fr') ? 'fr' : 'en'
+    userLang.value = navigator.language.toLowerCase().startsWith('es') ? 'es' : 'en'
   }
 }
 watch(() => locale.value, detectLang)
@@ -86,20 +86,21 @@ onUnmounted(() => {
   document.removeEventListener('visibilitychange', onVisibilityChange)
 })
 
-// === Status message dictionary (5 slots + pause, FR + EN) ===
-const STATUS: Record<Slot | 'pause', { fr: string, en: string }> = {
-  morning: { fr: 'Un projet ? Parlons', en: 'Got a project? Let\'s talk' },
-  afternoon: { fr: 'Une idée ? Pitch-moi', en: 'An idea? Pitch me' },
-  evening: { fr: 'On range · Demain promis', en: 'Tidying up · Tomorrow promise' },
-  night: { fr: 'Une idée ? Email au matin', en: 'Got an idea? Email me at dawn' },
-  weekend: { fr: 'Urgent ? Lundi sinon', en: 'Urgent? Otherwise Monday' },
-  pause: { fr: 'Une question ? Allez !', en: 'A question? Go ahead' },
+// === Status message dictionary (5 slots + pause, ES + EN) ===
+const STATUS: Record<Slot | 'pause', { es: string, en: string }> = {
+  morning: { es: '¿Tienes un proyecto? Hablemos', en: 'Got a project? Let\'s talk' },
+  afternoon: { es: '¿Tienes una idea? Cuéntame', en: 'An idea? Pitch me' },
+  evening: { es: 'Cerrando el día · Hablemos mañana', en: 'Wrapping up · Let\'s talk tomorrow' },
+  night: { es: '¿Una idea? Escríbeme', en: 'Got an idea? Send me an email' },
+  weekend: { es: '¿Algo urgente? Escríbeme', en: 'Something urgent? Email me' },
+  pause: { es: '¿Tienes una pregunta? Adelante', en: 'Have a question? Go ahead' },
 }
 
 const statusMessage = computed(() => {
   const key = isLongPause.value ? 'pause' : timeSlot.value
   return STATUS[key][userLang.value]
 })
+const shortStatusMessage = computed(() => userLang.value === 'es' ? 'Disponible' : 'Available')
 
 // === Click → scroll to #contact (via Lenis if available) ===
 function onPillClick() {
@@ -116,11 +117,11 @@ function onPillClick() {
         :alt="alt"
         sizes="sm:100vw md:600px"
         densities="1x 2x"
-        width="640"
-        height="853"
+        width="1264"
+        height="843"
         loading="lazy"
         format="avif,webp"
-        class="absolute inset-0 h-full w-full object-cover object-top"
+        class="absolute inset-0 h-full w-full object-cover object-center"
       />
 
       <!-- Subtle top + bottom gradients for pill readability -->
@@ -139,7 +140,10 @@ function onPillClick() {
           <span class="relative inline-flex h-2 w-2 rounded-full bg-green-400" />
         </span>
         <Transition name="status" mode="out-in">
-          <span :key="statusMessage" class="tracking-wide whitespace-nowrap">{{ statusMessage }}</span>
+          <span :key="statusMessage" class="whitespace-nowrap tracking-wide">
+            <span class="sm:hidden">{{ shortStatusMessage }}</span>
+            <span class="hidden sm:inline">{{ statusMessage }}</span>
+          </span>
         </Transition>
         <span class="text-white/55 transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden="true">→</span>
       </button>
@@ -160,10 +164,12 @@ function onPillClick() {
 .status-leave-active {
   transition: opacity 0.35s ease, transform 0.35s ease;
 }
+
 .status-enter-from {
   opacity: 0;
   transform: translateY(4px);
 }
+
 .status-leave-to {
   opacity: 0;
   transform: translateY(-4px);

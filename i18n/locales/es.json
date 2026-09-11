@@ -1,0 +1,189 @@
+{
+  "seo": {
+    "title": "Hoowerts Gross — Desarrollador de Software Junior",
+    "description": "Estudiante de 5to año de Ingeniería en Sistemas (UAM) y Desarrollador de Software Junior. Especializado en Flutter, React, Next.js, Node.js y SQL Server."
+  },
+  "nav": {
+    "home": "Inicio",
+    "about": "Sobre mí",
+    "services": "Servicios",
+    "skills": "Stack",
+    "projects": "Proyectos",
+    "contact": "Contacto",
+    "cta": "HABLEMOS",
+    "toggleMenu": "Abrir menú",
+    "closeMenu": "Cerrar menú",
+    "switchLang": "Cambiar a inglés"
+  },
+  "a11y": {
+    "skipLink": "Saltar al contenido"
+  },
+  "console": {
+    "greeting": "¡Hola dev curioso! 👋",
+    "hint": "¿Revisando el código? Buen instinto.",
+    "cta": "¿Buscas un desarrollador para tu equipo? howerts19{'@'}gmail.com",
+    "stack": "Stack: Nuxt 4 + GSAP + Lenis + Tailwind v4"
+  },
+  "hero": {
+    "name": "HOOWERTS GROSS",
+    "baseline": "Estudiante de 5to año de Ingeniería en Sistemas (UAM) | Desarrollador de Software Junior enfocado en crear soluciones web y móviles sólidas, escalables y orientadas a resultados.",
+    "location": "Masaya / Managua, Nicaragua • Disponible para oportunidades presenciales y en remoto.",
+    "ariaLabel": "Inicio: presentación de Hoowerts Gross, desarrollador de software junior"
+  },
+  "about": {
+    "title": "Estudiante de 5to año de Ingeniería en Sistemas y Desarrollador de Software Junior.",
+    "p1": "Estudiante de 5to año de Ingeniería en Sistemas en la Universidad Americana (UAM), con sólida formación académica y práctica en desarrollo de software web y móvil. Experiencia en proyectos aplicando tecnologías como Flutter, React, Next.js, Node.js y bases de datos relacionales (SQL Server, PostgreSQL) con Prisma ORM.",
+    "p2": "Proactivo, con capacidad de aprendizaje rápido y altamente motivado por integrarme a un equipo profesional para aportar valor en el ciclo de vida del software y continuar ampliando mi experiencia en la industria tecnológica.",
+    "p3": "Cuento con certificación Scrum Foundation Professional Certificate (SFPC) por CertiProf (2024), con bases sólidas en metodologías ágiles, arquitectura MVC, programación orientada a objetos (POO) y modelado estructurado de datos.",
+    "cvLabel": "Currículum",
+    "cvDescription": "Descarga mi CV actualizado en el idioma que prefieras.",
+    "cvSpanish": "CV en español",
+    "cvEnglish": "CV en inglés",
+    "label": "Sobre mí",
+    "experienceLabel": "Educación y Trayectoria",
+    "exp1": {
+      "company": "Universidad Americana (UAM)",
+      "role": "Ingeniería en Sistemas (5to Año)",
+      "period": "2022 — Presente",
+      "clients": "2do Lugar Feria de Proyectos Tecnológicos UAM 2024"
+    },
+    "exp2": {
+      "company": "UAM Connect",
+      "role": "Desarrollo Móvil & Web (Flutter / Node.js)",
+      "period": "2024",
+      "clients": "Gestión de Pasantías y Empleo Universitario"
+    },
+    "exp3": {
+      "company": "SistemaPOS-ERP",
+      "role": "Desarrollo Fullstack (React / Prisma / SQL Server)",
+      "period": "2024",
+      "clients": "Control de Inventario y Ventas en Tiempo Real"
+    },
+    "exp4": {
+      "company": "CertiProf",
+      "role": "Certificación Scrum (SFPC)",
+      "period": "2024",
+      "clients": "Metodologías Ágiles & Gestión de Proyectos"
+    }
+  },
+  "services": {
+    "label": "Habilidades",
+    "title": "Lo que aporto a un equipo de desarrollo.",
+    "items": {
+      "custom": {
+        "title": "Desarrollo Frontend y Móvil",
+        "desc": "Construcción de interfaces modernas y responsivas con React.js, Next.js, Flutter y Tailwind CSS, priorizando la usabilidad y la experiencia de usuario."
+      },
+      "redesign": {
+        "title": "Desarrollo Backend y APIs",
+        "desc": "Creación de APIs RESTful seguras y eficientes con Node.js y Express.js, autenticación basada en JWT y conexión a bases de datos mediante Prisma ORM."
+      },
+      "performance": {
+        "title": "Bases de Datos Relacionales",
+        "desc": "Diseño, modelado y consultas optimizadas en Microsoft SQL Server, PostgreSQL y MySQL, garantizando integridad referencial y consistencia de datos."
+      },
+      "consulting": {
+        "title": "Metodologías Ágiles (Scrum)",
+        "desc": "Certificado en Scrum (SFPC), habituado al trabajo colaborativo en sprints, estimación de tareas, control de versiones con Git/GitHub y mejora continua."
+      },
+      "ai": {
+        "title": "Integración y Herramientas Modernas",
+        "desc": "Manejo de Docker, Postman para pruebas de endpoints, VS Code, Android Studio y plataformas cloud como Supabase, Firebase y Vercel."
+      },
+      "team": {
+        "title": "Compromiso y Aprendizaje Rápido",
+        "desc": "Capacidad de adaptación a nuevos stacks y arquitecturas de software, actitud proactiva, comunicación clara y enfoque en resolución de problemas."
+      }
+    }
+  },
+  "skills": {
+    "label": "Stack Técnico",
+    "title": "Tecnologías y herramientas que utilizo en mis proyectos."
+  },
+  "projects": {
+    "label": "Proyectos",
+    "title": "Proyectos destacados y académicos.",
+    "titleSuffix": "Soluciones reales con código limpio y buenas prácticas.",
+    "view": "Ver",
+    "back": "Volver",
+    "madeWith": "Construido con",
+    "viewSite": "Ver sitio",
+    "viewProject": "Ver proyecto",
+    "contextLabel": "Contexto",
+    "approachLabel": "Mi enfoque",
+    "stackLabel": "Stack y decisiones técnicas",
+    "resultLabel": "Resultados y aprendizajes",
+    "previous": "Anterior",
+    "next": "Siguiente",
+    "allProjects": "Todos los proyectos",
+    "pagination": "Navegación de proyectos",
+    "statsLabel": "Cifras y logros clave",
+    "madeWithAgency": "En colaboración con",
+    "imageAlt": "{project} — captura de pantalla {n} ({tech})",
+    "items": {
+      "uam-connect": {
+        "description": "Aplicación Móvil y Web de Gestión de Pasantías y Empleo universitario con Flutter y Node.js.",
+        "longDescription": "Aplicación móvil multiplataforma desarrollada en Flutter orientada a facilitar la búsqueda y postulación a ofertas laborales y pasantías para la comunidad universitaria de la UAM. Backend con API REST en Node.js y Express para administración de usuarios, vacantes y solicitudes.",
+        "approach": "Diseño centrado en el estudiante universitario y reclutadores para agilizar el flujo de contratación, con arquitectura limpia y comunicación cliente-servidor mediante API REST.",
+        "takeaway1": "Desarrollo de app móvil multiplataforma en Flutter con interfaces reactivas y componentes reutilizables.",
+        "takeaway2": "Implementación de API REST en Node.js y Express con endpoints seguros para usuarios, ofertas y postulaciones.",
+        "takeaway3": "Galardonado con el 2do Lugar en la Feria de Proyectos Tecnológicos UAM 2024.",
+        "stackNote": "Flutter y Dart en el frontend móvil, Node.js + Express en backend, y arquitectura RESTful.",
+        "result": "Proyecto premiado con el 2do Lugar en la Feria de Proyectos Tecnológicos de la UAM 2024 por su impacto y viabilidad técnica."
+      },
+      "sistemapos-erp": {
+        "description": "Sistema Web de Punto de Venta y Control de Inventario con React, Node.js, Prisma y SQL Server.",
+        "longDescription": "Sistema web integral para la gestión de productos, inventario en tiempo real, registro de ventas y reportes administrativos. Implementación de autenticación JWT y control de acceso basado en roles (RBAC).",
+        "approach": "Estructuración de base de datos relacional en SQL Server mediante Prisma ORM para consultas rápidas, integridad y consistencia de datos en operaciones críticas de inventario.",
+        "takeaway1": "Diseño de interfaz responsiva y rápida en React con Tailwind CSS para agilizar ventas en caja.",
+        "takeaway2": "Autenticación robusta con tokens JWT y control de acceso por roles para administradores y cajeros.",
+        "takeaway3": "Estructuración y optimización de base de datos relacional en Microsoft SQL Server con Prisma ORM.",
+        "stackNote": "React.js, Node.js, Express.js, Prisma ORM, Microsoft SQL Server y Tailwind CSS.",
+        "result": "Sistema funcional para optimización de inventarios, generación de reportes y reducción de tiempos de atención."
+      }
+    }
+  },
+  "contact": {
+    "label": "Contacto",
+    "title": "Hablemos de oportunidades.",
+    "subtitle": "Estoy disponible para incorporarme a equipos de desarrollo, pasantías y proyectos innovadores. ¡Conversemos!",
+    "phone": "+505 8932-2373",
+    "form": {
+      "name": "Nombre",
+      "namePlaceholder": "Tu nombre completo",
+      "email": "Email",
+      "emailPlaceholder": "tu{'@'}correo.com",
+      "type": "Tipo de oportunidad / Proyecto",
+      "typePlaceholder": "Selecciona una opción",
+      "typeOptions": {
+        "showcase": "Pasantía / Oportunidad Laboral",
+        "ecommerce": "Desarrollo Web / Frontend",
+        "webapp": "Desarrollo Backend / API",
+        "redesign": "Aplicación Móvil (Flutter)",
+        "other": "Otro"
+      },
+      "message": "Mensaje",
+      "messagePlaceholder": "¿En qué proyecto o equipo podemos colaborar?",
+      "submit": "Enviar mensaje",
+      "submitting": "Enviando…",
+      "success": {
+        "title": "¡Muchas gracias {name}! Tu mensaje ha sido enviado. Te responderé lo antes posible.",
+        "again": "Enviar otro mensaje"
+      },
+      "errors": {
+        "nameRequired": "Por favor, introduce tu nombre",
+        "emailRequired": "Por favor, introduce tu email",
+        "emailInvalid": "Formato de email no válido",
+        "typeRequired": "Por favor, selecciona una opción",
+        "messageRequired": "Por favor, escribe tu mensaje",
+        "messageMin": "El mensaje debe tener al menos 20 caracteres",
+        "network": "Error al enviar. Por favor, escribe directamente a howerts19{'@'}gmail.com",
+        "rateLimit": "Se ha enviado un mensaje recientemente. Responderé a la brevedad."
+      }
+    }
+  },
+  "footer": {
+    "copyright": "Hoowerts Gross — Desarrollador de Software Junior",
+    "source": "Portafolio Web — Masaya / Managua, Nicaragua"
+  }
+}

@@ -22,9 +22,6 @@ logs
 # Git worktrees
 .worktrees
 
-# CV PDF (served from server volume)
-public/emeric_guyon_CV.pdf
-
 # Local env files
 .env
 .env.*

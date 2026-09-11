@@ -2,21 +2,21 @@ import { chromium } from '@playwright/test'
 import * as path from 'path'
 import * as fs from 'fs'
 
-const PORTRAIT_PATH = path.resolve('public/images/portrait-about.jpg')
+const PORTRAIT_PATH = path.resolve('public/images/portrait-about.jpeg')
 const OUTPUT_DIR = path.resolve('public/images')
 
 const portrait = `data:image/jpeg;base64,${fs.readFileSync(PORTRAIT_PATH).toString('base64')}`
 
 const configs = [
   {
-    lang: 'fr',
-    output: 'og-image-fr.jpg',
-    label: 'Développeur Fullstack Freelance',
+    lang: 'es',
+    output: 'og-image-es.jpg',
+    label: 'Desarrollador de Software Junior',
   },
   {
     lang: 'en',
     output: 'og-image-en.jpg',
-    label: 'Fullstack Freelance Developer',
+    label: 'Junior Software Developer',
   },
 ]
 
@@ -94,7 +94,7 @@ function buildHtml(config: typeof configs[0]) {
 <body>
   <div class="left">
     <div class="divider"></div>
-    <div class="name">Emeric Guyon</div>
+    <div class="name">Hoowerts Gross</div>
     <div class="label">${config.label}</div>
   </div>
   <div class="right">

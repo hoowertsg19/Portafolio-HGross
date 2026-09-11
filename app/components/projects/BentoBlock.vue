@@ -26,10 +26,11 @@ const coverSrc = computed(() => {
 })
 
 // Tailwind grid sizing per bentoSize.
-// Mobile (1 col): all blocks full width, sized by min-h.
-// Tablet (6 col): L=6 row-2, M=6 row-2, S=3 row-1.
-// Desktop (12 col): L=8 row-2, M=4 row-2, S=4 row-1.
+// When only 2 projects exist, give each 6 columns on desktop so they sit side-by-side perfectly.
 const sizeClass = computed(() => {
+  if (props.total <= 2) {
+    return 'col-span-1 sm:col-span-6 lg:col-span-6 sm:row-span-2 min-h-[460px] sm:min-h-[540px]'
+  }
   switch (props.project.bentoSize) {
     case 'l': return 'col-span-1 sm:col-span-6 lg:col-span-8 sm:row-span-2 min-h-[420px] sm:min-h-[520px]'
     case 'm': return 'col-span-1 sm:col-span-6 lg:col-span-4 sm:row-span-2 min-h-[340px] sm:min-h-[520px]'
@@ -90,18 +91,39 @@ function onLeave() {
     @mouseleave="onLeave"
     @click="onClick"
   >
-    <!-- Real cover image, full-bleed, with ken-burns scale on hover (pure CSS) -->
+    <!-- Real cover image with custom mobile framing or full-bleed desktop -->
     <div class="absolute inset-0 overflow-hidden">
-      <div class="bento-image-scale absolute inset-0 will-change-transform">
+      <!-- Mobile app display: framed cleanly to preserve exact 736x1453 dimensions without cropping -->
+      <div
+        v-if="project.isMobile"
+        class="bento-image-scale absolute inset-0 will-change-transform flex items-center justify-center p-6 sm:p-8"
+      >
+        <!-- Ambient radial glow behind mobile mockup -->
+        <div
+          class="absolute w-72 h-72 rounded-full blur-3xl opacity-35 -z-10 pointer-events-none"
+          :style="{ background: accent }"
+        />
+        <NuxtImg
+          v-if="coverSrc"
+          :src="coverSrc"
+          :alt="project.title"
+          sizes="sm:360px md:480px lg:600px"
+          loading="lazy"
+          class="max-h-[78%] sm:max-h-[82%] w-auto object-contain rounded-2xl border-2 border-white/15 shadow-[0_25px_50px_-12px_rgba(0,0,0,0.85)]"
+        />
+      </div>
+
+      <!-- Desktop / Web Dashboard display: full-bleed object-cover object-top -->
+      <div v-else class="bento-image-scale absolute inset-0 will-change-transform">
         <NuxtImg
           v-if="coverSrc"
           :src="coverSrc"
           :alt="project.title"
           sizes="sm:480px md:640px lg:800px xl:1000px"
           width="1200"
-          height="900"
+          height="800"
           loading="lazy"
-          class="h-full w-full object-cover object-center"
+          class="h-full w-full object-cover object-top"
         />
       </div>
     </div>

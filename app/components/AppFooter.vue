@@ -9,13 +9,11 @@ const { t } = useI18n()
         &copy; {{ new Date().getFullYear() }} {{ t('footer.copyright') }}
       </p>
       <a
-        href="https://github.com/emricooo/portfolio-emeric-guyon"
+        href="https://github.com/hoowertsg19"
         target="_blank"
-        rel="noopener"
+        rel="noopener noreferrer"
         class="text-xs text-muted-foreground underline underline-offset-4 decoration-border transition-colors duration-300 hover:text-foreground hover:decoration-foreground"
-      >
-        {{ t('footer.source') }}
-      </a>
+      >GitHub</a>
     </div>
   </footer>
 </template>

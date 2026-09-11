@@ -1,8 +1,16 @@
+import tailwindcss from '@tailwindcss/vite'
+
+const siteUrl = process.env.NUXT_PUBLIC_SITE_URL || 'https://hgross.dev'
+
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   compatibilityDate: '2025-01-01',
-  future: { compatibilityVersion: 4 },
   devtools: { enabled: true },
+  vite: {
+    plugins: [
+      tailwindcss(),
+    ],
+  },
 
   modules: [
     '@vueuse/nuxt',
@@ -26,8 +34,8 @@ export default defineNuxtConfig({
   },
 
   site: {
-    url: 'https://emericguyon.com',
-    name: 'Emeric Guyon — Fullstack Freelance Developer',
+    url: siteUrl,
+    name: 'Hoowerts Gross — Fullstack Developer',
   },
 
   sitemap: {
@@ -36,25 +44,18 @@ export default defineNuxtConfig({
       { label: 'Last Modified', width: '25%' },
     ],
     urls: [
-      'elitetrackr',
-      'ekkinox',
-      '25lieuxinnovation',
-      'evianchezvous',
-      'lonn',
-      'juriscan',
-      'parentsdouceur',
-      'inria',
-      'uplexa',
+      'uam-connect',
+      'sistemapos-erp',
     ].map(slug => ({ loc: `/projets/${slug}`, _i18nTransform: true })),
   },
 
   i18n: {
-    baseUrl: 'https://emericguyon.com',
+    baseUrl: siteUrl,
     locales: [
-      { code: 'fr', file: 'fr.json', name: 'Français', language: 'fr-FR' },
+      { code: 'es', file: 'es.json', name: 'Español', language: 'es-ES' },
       { code: 'en', file: 'en.json', name: 'English', language: 'en-US' },
     ],
-    defaultLocale: 'fr',
+    defaultLocale: 'es',
     langDir: 'locales',
     strategy: 'prefix_except_default',
     detectBrowserLanguage: {
@@ -62,17 +63,11 @@ export default defineNuxtConfig({
       cookieKey: 'i18n_locale',
       cookieSecure: true,
       alwaysRedirect: false,
-      fallbackLocale: 'fr',
+      fallbackLocale: 'es',
     },
   },
 
   css: ['~/assets/css/main.css'],
-
-  postcss: {
-    plugins: {
-      '@tailwindcss/postcss': {},
-    },
-  },
 
   typescript: {
     strict: true,
@@ -80,6 +75,11 @@ export default defineNuxtConfig({
 
   runtimeConfig: {
     resendApiKey: process.env.RESEND_API_KEY || '',
+    contactFromEmail: process.env.CONTACT_FROM_EMAIL || '',
+    contactToEmail: process.env.CONTACT_TO_EMAIL || 'howerts19@gmail.com',
+    public: {
+      siteUrl,
+    },
   },
 
   components: [
@@ -111,8 +111,7 @@ export default defineNuxtConfig({
     viewTransition: false,
     head: {
       meta: [
-        { name: 'author', content: 'Emeric Guyon' },
-        { name: 'google-site-verification', content: 'c1MlNK_2JRfKCwGLV8IlMcZunZ9QkXOTKPGivPx3iBA' },
+        { name: 'author', content: 'Hoowerts Gross' },
         { name: 'theme-color', content: '#050505' },
       ],
       script: [
@@ -121,22 +120,11 @@ export default defineNuxtConfig({
           type: 'text/javascript',
           tagPosition: 'head',
         },
-        ...(!import.meta.dev
-          ? [{
-              src: 'https://analytics.elitetrackr.com/script.js',
-              defer: true,
-              'data-website-id': 'f1fbaa2f-37d8-4072-b09c-d961faf36ad2',
-            }]
-          : []),
       ],
       link: [
         { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
         { rel: 'manifest', href: '/manifest.webmanifest' },
         { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
-        // Preconnect to deferred analytics (cuts RTT when script loads)
-        ...(!import.meta.dev
-          ? [{ rel: 'preconnect', href: 'https://analytics.elitetrackr.com', crossorigin: '' }]
-          : []),
         // Critical fonts: preloaded locally (no external RTT)
         { rel: 'preload', as: 'font', type: 'font/woff2', href: '/fonts/ClashDisplay-Bold.woff2', crossorigin: '' },
         { rel: 'preload', as: 'font', type: 'font/woff2', href: '/fonts/Satoshi-Regular.woff2', crossorigin: '' },

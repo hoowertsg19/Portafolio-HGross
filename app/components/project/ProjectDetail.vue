@@ -28,6 +28,7 @@ const accent = computed(() => props.project.accentColor ?? 'var(--color-primary)
 // Otherwise the cover-flagged image is in the hero, so skip it from the body.
 const bodyImages = computed(() => {
   if (props.project.heroImage) return props.project.images
+  if (props.project.images.length === 1) return props.project.images
   const cover = props.project.images.find(i => i.cover)
   if (!cover) return props.project.images
   return props.project.images.filter(i => i !== cover)
@@ -120,15 +121,15 @@ onUnmounted(() => {
           <div
             v-for="(img, idx) in bodyImages"
             :key="idx"
-            class="project-body-image overflow-hidden rounded-xl shadow-sm ring-1 ring-foreground/5"
+            class="project-body-image overflow-hidden rounded-2xl shadow-lg ring-1 ring-foreground/10"
+            :class="project.isMobile ? 'flex justify-center bg-surface/30 p-6 md:p-8' : ''"
           >
             <NuxtImg
               :src="img.src"
               sizes="sm:100vw md:50vw lg:600px"
-              :alt="t('projects.imageAlt', { project: project.title, n: idx + 2, tech: project.technologies.slice(0, 2).join(', ') })"
-              width="1920"
+              :alt="t('projects.imageAlt', { project: project.title, n: idx + 1, tech: project.technologies.slice(0, 2).join(', ') })"
               loading="lazy"
-              class="block h-auto w-full"
+              :class="project.isMobile ? 'max-h-[680px] w-auto rounded-2xl shadow-2xl object-contain' : 'block h-auto w-full rounded-xl'"
             />
           </div>
         </div>

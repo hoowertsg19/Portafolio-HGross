@@ -10,5 +10,5 @@
     .bg { animation: cycle 40s steps(1, end) infinite; }
   </style>
   <rect class="bg" width="32" height="32" rx="6" fill="#06B6D4"/>
-  <text x="16" y="23" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="700" font-size="20" fill="#ffffff">eg</text>
+  <text x="16" y="23" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="700" font-size="20" fill="#ffffff">hg</text>
 </svg>
