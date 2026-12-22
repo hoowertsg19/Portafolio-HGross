@@ -113,7 +113,7 @@
       },
       "ai": {
         "title": "Revisión de código",
-        "desc": "Reviso cambios con ayuda de Codex, compruebo cómo afectan a otras partes del sistema y pruebo los casos que podrían fallar."
+        "desc": "Reviso cambios con ayuda de agentes de IA, compruebo cómo afectan a otras partes del sistema y pruebo los casos que podrían fallar."
       },
       "team": {
         "title": "Pruebas funcionales y QA",
@@ -129,10 +129,7 @@
       "backend": "Backend y APIs",
       "databases": "Bases de datos",
       "tools": "Herramientas y métodos"
-    },
-    "aiTitle": "Desarrollo asistido por IA",
-    "aiWorkflow": "Uso Codex para seguir la lógica de una función, comparar formas de simplificarla y diseñar pruebas. En el punto de venta comprobé el cálculo del cambio con dos pagos para la misma compra.",
-    "qaLink": "Ver las pruebas de caja"
+    }
   },
   "projects": {
     "categories": {

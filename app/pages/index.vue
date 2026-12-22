@@ -36,7 +36,7 @@ useHead({
               'https://www.linkedin.com/in/hoowerts-gross-558350291',
               'https://github.com/hoowertsg19',
             ],
-            'knowsAbout': ['Flutter', 'Dart', 'Jetpack Compose', 'React', 'Next.js', 'TypeScript', 'Node.js', 'Express', 'Spring Boot', 'Laravel', 'Prisma ORM', 'SQL Server', 'PostgreSQL', 'Astro', 'Supabase', 'Manual QA', 'AI-assisted development'],
+            'knowsAbout': ['Flutter', 'Dart', 'Jetpack Compose', 'React', 'Next.js', 'TypeScript', 'Node.js', 'Express', 'Spring Boot', 'Laravel', 'Prisma ORM', 'SQL Server', 'PostgreSQL', 'Astro', 'Supabase', 'Manual QA'],
             'knowsLanguage': ['es', 'en'],
             'email': 'howerts19@gmail.com',
             'telephone': '+50589322373',

@@ -113,7 +113,7 @@
       },
       "ai": {
         "title": "Code review",
-        "desc": "I use Codex to review changes, check their impact on other parts of the system and test potential failure cases."
+        "desc": "I review changes with the help of AI agents, check how they affect other parts of the system and test what could go wrong."
       },
       "team": {
         "title": "Functional testing and QA",
@@ -129,10 +129,7 @@
       "backend": "Backend and APIs",
       "databases": "Databases",
       "tools": "Tools and methods"
-    },
-    "aiTitle": "AI-assisted development",
-    "aiWorkflow": "I use Codex to trace how a function works, compare ways to simplify it and design tests. In my point-of-sale app, I checked how the register calculated change for two payments on the same purchase.",
-    "qaLink": "Watch the checkout tests"
+    }
   },
   "projects": {
     "categories": {
