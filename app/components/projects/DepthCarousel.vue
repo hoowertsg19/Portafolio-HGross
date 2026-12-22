@@ -132,7 +132,8 @@ onMounted(() => {
   media.addEventListener('change', syncMotion)
   resizeObserver = new ResizeObserver(([entry]) => {
     if (!entry) return
-    scale = Math.min(1, entry.contentRect.width / 700)
+    // Keep the foreground card readable on narrow screens while exposing the next card.
+    scale = Math.min(1, (entry.contentRect.width + 100) / 800)
     layout()
   })
   intersectionObserver = new IntersectionObserver(([entry]) => { inView.value = entry?.isIntersecting ?? false }, { threshold: 0.3 })
@@ -205,8 +206,11 @@ onBeforeUnmount(() => {
             >
           </div>
           <div class="depth-carousel-content">
-            <div class="depth-carousel-meta"><span>{{ project.role }}</span><span>{{ project.year }}</span></div>
-            <h3>{{ project.title }}</h3>
+            <div class="depth-carousel-meta"><span>{{ t(`projects.items.${project.slug}.role`) }}</span><span>{{ project.year }}</span></div>
+            <div class="depth-carousel-heading">
+              <h3>{{ project.title }}</h3>
+              <span class="depth-carousel-category">{{ t(`projects.categories.${project.category}`) }}</span>
+            </div>
             <p>{{ t(`projects.items.${project.slug}.description`) }}</p>
             <div class="depth-carousel-tags"><span v-for="tech in project.technologies" :key="tech">{{ tech }}</span></div>
             <span class="depth-carousel-cta">{{ t('projects.view') }} <span aria-hidden="true">↗</span></span>

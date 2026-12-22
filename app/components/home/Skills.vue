@@ -3,6 +3,7 @@ import { skillCategories } from '~/data/skills'
 import SkillSphere from '~/components/home/SkillSphere.vue'
 
 const { t } = useI18n()
+const localePath = useLocalePath()
 const { letterReveal, wordReveal } = useScrollAnimation()
 
 const hoveredSkill = ref<string | null>(null)
@@ -14,7 +15,7 @@ wordReveal('.skills-title', 0.2)
 </script>
 
 <template>
-  <section id="skills" class="relative pb-20 pt-10 lg:pb-32 lg:pt-16 overflow-hidden">
+  <section id="skills" class="relative overflow-hidden pt-10 pb-14 nav:pb-4 lg:pt-16">
     <div class="section-glow right-1/4 top-1/3 bg-accent-cyan" />
 
     <div class="relative z-10 mx-auto max-w-7xl px-4 md:px-8">
@@ -38,7 +39,7 @@ wordReveal('.skills-title', 0.2)
               <!-- Category Header -->
               <h3 class="mb-3.5 flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-[0.2em] text-primary">
                 <span class="h-1.5 w-1.5 rounded-full bg-primary" />
-                {{ group.category }}
+                {{ t(`skills.categories.${group.category}`) }}
               </h3>
 
               <!-- Skills List in Category -->
@@ -68,6 +69,22 @@ wordReveal('.skills-title', 0.2)
 
         <SkillSphere v-model:active-skill="hoveredSkill" class="w-full lg:w-[500px] lg:shrink-0" />
       </div>
+      <section id="ai" class="mt-14 grid gap-6 border-t border-foreground/15 pt-9 md:grid-cols-2 md:gap-12 nav:pt-28">
+        <div>
+          <span class="section-label">Codex</span>
+          <h3 class="mt-3 text-balance font-display text-3xl font-bold sm:text-4xl">{{ t('skills.aiTitle') }}</h3>
+        </div>
+        <div>
+          <p class="text-base leading-relaxed text-muted-foreground">{{ t('skills.aiWorkflow') }}</p>
+          <NuxtLink
+            :to="localePath('/projets/sistemapos-erp#qa')"
+            class="mt-5 inline-flex items-center gap-2 font-semibold underline decoration-primary underline-offset-4"
+          >
+            {{ t('skills.qaLink') }}
+            <IconsArrowTopRight class="size-4" aria-hidden="true" />
+          </NuxtLink>
+        </div>
+      </section>
     </div>
   </section>
 </template>

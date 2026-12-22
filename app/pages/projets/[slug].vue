@@ -33,7 +33,7 @@ useHead({
             'name': project.value.title,
             'description': t(`projects.items.${project.value.slug}.description`),
             'image': coverSrc ? `${siteUrl}${coverSrc}` : undefined,
-            'url': `${siteUrl}/projets/${project.value.slug}`,
+            'url': `${siteUrl}${route.path}`,
             'author': {
               '@type': 'Person',
               '@id': `${siteUrl}/#person`,
@@ -61,7 +61,7 @@ useHead({
                 '@type': 'ListItem',
                 'position': 3,
                 'name': project.value.title,
-                'item': `${siteUrl}/projets/${project.value.slug}`,
+                'item': `${siteUrl}${route.path}`,
               },
             ],
           },

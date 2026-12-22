@@ -7,7 +7,7 @@ export interface SkillCategory {
 
 export const skillCategories: SkillCategory[] = [
   {
-    category: 'Frontend & Móvil',
+    category: 'frontend',
     items: [
       { name: 'JavaScript', logo: '/images/skills/javascript.svg' },
       { name: 'TypeScript', logo: '/images/skills/typescript.svg' },
@@ -20,7 +20,7 @@ export const skillCategories: SkillCategory[] = [
     ],
   },
   {
-    category: 'Backend & APIs',
+    category: 'backend',
     items: [
       { name: 'Node.js', logo: '/images/skills/nodejs.svg' },
       { name: 'Express.js', logo: '/images/skills/express.svg' },
@@ -33,7 +33,7 @@ export const skillCategories: SkillCategory[] = [
     ],
   },
   {
-    category: 'Bases de Datos',
+    category: 'databases',
     items: [
       { name: 'SQL Server', logo: '/images/skills/sqlserver.svg' },
       { name: 'PostgreSQL', logo: '/images/skills/postgresql.svg' },
@@ -43,7 +43,7 @@ export const skillCategories: SkillCategory[] = [
     ],
   },
   {
-    category: 'Herramientas & Métodos',
+    category: 'tools',
     items: [
       { name: 'Git', logo: '/images/skills/git.svg' },
       { name: 'GitHub', logo: '/images/skills/github.svg' },

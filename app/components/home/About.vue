@@ -2,6 +2,12 @@
 const { locale, t } = useI18n()
 const { maskReveal, staggerReveal, letterReveal, wordReveal, timelineReveal } = useScrollAnimation()
 
+// Ongoing entries first, followed by completed milestones from newest to oldest.
+const timelines = [
+  { id: 'experience', entries: ['connect', 'independent', 'milla', 'andreas'] },
+  { id: 'education', entries: ['uam', 'uipath', 'scrum'] },
+] as const
+
 const cvLinks = computed(() => {
   const links = {
     es: {
@@ -21,20 +27,13 @@ const cvLinks = computed(() => {
     : [links.en, links.es]
 })
 
-// Photo — mask reveal from bottom
-maskReveal('.about-image', 'down')
-
-// Label — word by word reveal
-letterReveal('.about-label')
-
-// Title — word by word reveal
-wordReveal('.about-title', 0.2)
-
-// Paragraphs — stagger fade up
-staggerReveal('.about-text p', 0.15)
-
-// Timeline — line draws, items slide in, dots bounce
-timelineReveal('.about-timeline')
+if (import.meta.client && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  maskReveal('.about-image', 'down')
+  letterReveal('.about-label')
+  wordReveal('.about-title', 0.2)
+  staggerReveal('.about-text > p', 0.15)
+  for (const group of timelines) timelineReveal(`#${group.id}`)
+}
 </script>
 
 <template>
@@ -93,21 +92,31 @@ timelineReveal('.about-timeline')
             </div>
           </div>
 
-          <!-- Experience timeline -->
-          <div class="about-timeline mt-8 border-t border-border pt-8">
-            <span class="text-xs font-semibold uppercase tracking-[0.2em] text-primary">{{ t('about.experienceLabel') }}</span>
-            <div class="mt-6 pl-6 space-y-5 relative">
-              <div class="timeline-line absolute left-0 top-0 h-full w-px origin-top bg-border" />
-              <div v-for="(exp, i) in ['exp1', 'exp2', 'exp3', 'exp4']" :key="exp" class="timeline-item relative">
-                <span class="timeline-dot absolute -left-6 top-1.5 h-2 w-2 -translate-x-1/2 rounded-full" :class="i === 0 ? 'bg-primary' : 'bg-border'" />
-                <div class="flex items-baseline justify-between gap-4">
-                  <span class="text-sm font-semibold text-foreground">{{ t(`about.${exp}.company`) }} <span class="font-normal text-muted-foreground">— {{ t(`about.${exp}.role`) }}</span></span>
-                  <span class="shrink-0 text-xs text-muted-foreground">{{ t(`about.${exp}.period`) }}</span>
-                </div>
-                <p class="mt-1 text-xs text-muted-foreground/60">{{ t(`about.${exp}.clients`) }}</p>
-              </div>
+          <section
+            v-for="group in timelines"
+            :id="group.id"
+            :key="group.id"
+            class="about-timeline mt-8 scroll-mt-24 border-t border-border pt-8"
+            :aria-labelledby="`${group.id}-label`"
+          >
+            <h3 :id="`${group.id}-label`" class="text-xs font-semibold uppercase tracking-[0.2em] text-primary">
+              {{ t(`about.${group.id}Label`) }}
+            </h3>
+            <div class="relative mt-6 ml-1 pl-6">
+              <div aria-hidden="true" class="timeline-line absolute left-0 top-1.5 bottom-0 w-px origin-top bg-border" />
+              <ol class="space-y-6">
+                <li v-for="(entry, i) in group.entries" :key="entry" class="timeline-item relative">
+                  <span aria-hidden="true" class="timeline-dot absolute -left-6 top-1.5 h-2 w-2 -translate-x-1/2 rounded-full" :class="i === 0 ? 'bg-primary' : 'bg-border'" />
+                  <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+                    <h4 class="text-sm font-semibold text-foreground">{{ t(`about.${entry}.company`) }}</h4>
+                    <span class="shrink-0 text-xs tabular-nums text-muted-foreground">{{ t(`about.${entry}.period`) }}</span>
+                  </div>
+                  <p class="mt-1 text-sm text-foreground">{{ t(`about.${entry}.role`) }}</p>
+                  <p class="mt-1 text-sm text-muted-foreground">{{ t(`about.${entry}.clients`) }}</p>
+                </li>
+              </ol>
             </div>
-          </div>
+          </section>
         </div>
       </div>
     </div>

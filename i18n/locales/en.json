@@ -1,7 +1,7 @@
 {
   "seo": {
-    "title": "Hoowerts Gross — Junior Software Developer",
-    "description": "5th Year Systems Engineering Student at UAM & Junior Software Developer. Specialized in Flutter, React, Next.js, Node.js, and SQL Server."
+    "title": "Hoowerts Gross — Full-stack development, mobile and QA",
+    "description": "Web and mobile developer in Nicaragua. I built the catalog and admin panel for Andrea’s Joyas and completed a 700-hour WMS QA internship at Milla Logística."
   },
   "nav": {
     "home": "Home",
@@ -26,44 +26,69 @@
   },
   "hero": {
     "name": "HOOWERTS GROSS",
-    "baseline": "5th Year Systems Engineering Student (UAM) | Junior Software Developer focused on building solid, scalable, and results-driven web and mobile applications.",
+    "fullStack": "FULL STACK DEVELOPER",
+    "mobile": "MOBILE DEVELOPER",
+    "qa": "QA TESTER",
+    "baseline": "Full-stack and mobile developer with experience in functional testing.",
     "location": "Masaya / Managua, Nicaragua • Available for on-site and remote opportunities.",
-    "ariaLabel": "Home: introducing Hoowerts Gross, junior software developer"
+    "ariaLabel": "Meet Hoowerts Gross",
+    "software": "SOFTWARE DEVELOPER",
+    "projects": "View projects",
+    "download": "Download CV"
   },
   "about": {
-    "title": "5th Year Systems Engineering Student & Junior Software Developer.",
-    "p1": "5th year Systems Engineering student at Universidad Americana (UAM), with strong academic and practical background in web and mobile software development. Hands-on experience building projects with Flutter, React, Next.js, Node.js, and relational databases (SQL Server, PostgreSQL) using Prisma ORM.",
-    "p2": "Proactive, fast learner, and highly motivated to join a professional engineering team to add value across the software lifecycle while gaining industry experience.",
-    "p3": "Certified in Scrum Foundation Professional Certificate (SFPC) by CertiProf (2024), applying agile methodologies, MVC architecture, Object-Oriented Programming (OOP), and structured relational database modeling.",
+    "title": "Web and mobile development with hands-on QA experience.",
+    "p1": "I’m Hoowerts Gross, a full-stack and mobile developer based in Nicaragua. I completed my studies in Information Systems Engineering at Universidad Americana (UAM) when I presented my thesis in December 2026.",
+    "p2": "I build web applications with React, TypeScript and Node.js, and mobile apps with Flutter. I also design PostgreSQL databases and build REST APIs that give applications access to the data they need.",
+    "p3": "During a 700-hour QA internship, I learned how to identify bugs and verify fixes. I bring that experience to the way I write and test code. I’m open to full-stack, backend or mobile development roles in Nicaragua or on international teams working remotely.",
     "cvLabel": "Résumé",
     "cvDescription": "Download my updated résumé in your preferred language.",
     "cvSpanish": "CV in Spanish",
     "cvEnglish": "CV in English",
     "label": "About me",
-    "experienceLabel": "Education & Milestones",
-    "exp1": {
+    "experienceLabel": "Experience",
+    "educationLabel": "Education and certifications",
+    "uam": {
       "company": "Universidad Americana (UAM)",
-      "role": "B.S. in Systems Engineering (5th Year)",
-      "period": "2022 — Present",
-      "clients": "2nd Place UAM Tech Projects Fair 2024"
+      "role": "Information Systems Engineering",
+      "period": "Feb 2022 – Dec 2026",
+      "clients": "Second place at the 2024 UAM Technology Project Fair with UAM Connect."
     },
-    "exp2": {
-      "company": "UAM Connect",
-      "role": "Mobile & Web Developer (Flutter / Node.js)",
-      "period": "2024",
-      "clients": "University Internship & Job Management App"
+    "uipath": {
+      "company": "UiPath",
+      "role": "RPA Developer Foundation - Spanish",
+      "period": "Oct 15, 2024",
+      "clients": "Completed the learning plan in robotic process automation (RPA)."
     },
-    "exp3": {
-      "company": "SistemaPOS-ERP",
-      "role": "Fullstack Developer (React / Prisma / SQL Server)",
-      "period": "2024",
-      "clients": "Real-time Inventory & Point of Sale System"
-    },
-    "exp4": {
+    "scrum": {
       "company": "CertiProf",
       "role": "Scrum Foundation Certified (SFPC)",
       "period": "2024",
-      "clients": "Agile Methodologies & Project Management"
+      "clients": "Agile methods and project management."
+    },
+    "connect": {
+      "company": "UAM Connect",
+      "role": "Development of UAM’s job platform",
+      "period": "Jan 2026 – Present",
+      "clients": "Mobile app and API for finding jobs and tracking applications."
+    },
+    "milla": {
+      "company": "Milla Logística S.A.",
+      "role": "QA intern",
+      "period": "Mar – Jul 2026",
+      "clients": "700-hour internship in manual functional testing and WMS defect tracking."
+    },
+    "andreas": {
+      "company": "Andrea’s Joyas y Relojes",
+      "role": "Full-stack development",
+      "period": "2026",
+      "clients": "Public catalog, inventory and quote tracking."
+    },
+    "independent": {
+      "company": "Freelance software developer",
+      "role": "Nicaragua",
+      "period": "2024 – Present",
+      "clients": "Web apps and technical support for local businesses."
     }
   },
   "services": {
@@ -87,23 +112,37 @@
         "desc": "Certified Scrum Professional (SFPC), experienced in collaborative sprints, task estimation, Git/GitHub workflows, and continuous improvement."
       },
       "ai": {
-        "title": "Modern Tools & Platforms",
-        "desc": "Working with Docker, Postman for endpoint testing, VS Code, Android Studio, and cloud platforms like Supabase, Firebase, and Vercel."
+        "title": "Code review",
+        "desc": "I use Codex to review changes, check their impact on other parts of the system and test potential failure cases."
       },
       "team": {
-        "title": "Fast Learning & Team Player",
-        "desc": "Quickly adapting to new codebases and stacks, proactive mindset, clear communication, and dedication to delivering quality code."
+        "title": "Functional testing and QA",
+        "desc": "I check software against requirements, document how to reproduce defects and work with the team to verify fixes."
       }
     }
   },
   "skills": {
     "label": "Tech Stack",
-    "title": "Technologies and tools I use in my projects."
+    "title": "Technologies and tools I use in my projects.",
+    "categories": {
+      "frontend": "Frontend and mobile",
+      "backend": "Backend and APIs",
+      "databases": "Databases",
+      "tools": "Tools and methods"
+    },
+    "aiTitle": "AI-assisted development",
+    "aiWorkflow": "I use Codex to trace how a function works, compare ways to simplify it and design tests. In my point-of-sale app, I checked how the register calculated change for two payments on the same purchase.",
+    "qaLink": "Watch the checkout tests"
   },
   "projects": {
+    "categories": {
+      "freelance": "Freelance",
+      "personal": "Personal project",
+      "university": "University project"
+    },
     "label": "Work",
-    "title": "Featured & Academic Projects.",
-    "titleSuffix": "Practical solutions built with clean code and best practices.",
+    "title": "Software for local businesses",
+    "titleSuffix": "and the university community.",
     "view": "View",
     "back": "Back",
     "madeWith": "Made with",
@@ -121,27 +160,94 @@
     "madeWithAgency": "Collaborated with",
     "imageAlt": "{project} — interface screenshot {n} ({tech})",
     "items": {
+      "andreas-joyas": {
+        "role": "Full-stack development",
+        "description": "Jewelry catalog and admin panel for inventory, sales and WhatsApp quotes.",
+        "longDescription": "One photo can show several rings. When a shopper sends a screenshot over WhatsApp, how does the store know which design they mean? The challenge was to keep each item identifiable from the initial selection to the in-store quote.",
+        "approach": "I built two apps in one repository. The catalog helps shoppers choose pieces, and the admin panel brings together the details staff need to respond.",
+        "takeaway1": "Shoppers filter by category or karat, mark a design on the photo and add items to their selection.",
+        "takeaway2": "The site prepares a WhatsApp message with item references and sends the selection to the admin panel.",
+        "takeaway3": "Staff can check stock, follow up on quotes and record sales or installment payments according to their permissions.",
+        "stackNote": "I used Astro to generate the public catalog pages and Next.js for the private admin panel. Both apps use TypeScript. Supabase handles authentication and stores products and inquiries in PostgreSQL.",
+        "result": "The catalog is live at andreasjoyas.com. Staff can identify the selected design and pick up the conversation without asking the shopper to describe the item again.",
+        "catalog": "Public catalog with product selection and WhatsApp inquiries.",
+        "panel": "Admin dashboard with sample inventory and quote data."
+      },
       "uam-connect": {
-        "description": "Mobile & Web University Internship and Employment Platform | Flutter & Node.js.",
-        "longDescription": "Cross-platform mobile application developed in Flutter designed to streamline job and internship search and applications for the UAM university community. Backend powered by a REST API in Node.js and Express for managing users, listings, and applications.",
-        "approach": "User-centered design for university students and recruiters to simplify hiring workflows, using clean architecture and REST API communication.",
-        "takeaway1": "Cross-platform mobile app development in Flutter with reactive UI and reusable components.",
-        "takeaway2": "Secure REST API in Node.js and Express for managing users, listings, and applications.",
-        "takeaway3": "Awarded 2nd Place at the UAM Tech Projects Fair 2024.",
-        "stackNote": "Flutter and Dart on mobile, Node.js + Express on backend, and RESTful architecture.",
-        "result": "Awarded 2nd Place in the 2024 UAM Technology Fair for its impact and technical feasibility."
+        "description": "A job and internship platform for UAM students and employers.",
+        "longDescription": "After submitting a résumé, students need to know whether it arrived and what happens next. Employers need to manage how many applications they can review for each opening.",
+        "approach": "I connected the job posting process to the status students see for each application.",
+        "takeaway1": "Employers select eligible degree programs, set the work arrangement and limit the number of applications.",
+        "takeaway2": "Students find openings, submit a résumé and check which file they sent.",
+        "takeaway3": "The application list separates open and closed processes and highlights interview invitations.",
+        "stackNote": "I built the mobile app with Flutter and Dart. A REST API built with Node.js and Express manages profiles, listings and applications.",
+        "result": "UAM Connect won second place at the 2024 UAM Technology Project Fair.",
+        "role": "Mobile and backend",
+        "stats": {
+          "award": "2nd place",
+          "fair": "2024 UAM Tech Fair",
+          "mobile": "Mobile app",
+          "auth": "Authentication"
+        },
+        "galleryLabel": "UAM Connect on mobile",
+        "views": {
+          "applications": "Applications",
+          "status": "Status",
+          "listing": "Listing",
+          "limits": "Limits"
+        },
+        "applications": "Students can filter applications by status and check for interview invitations.",
+        "status": "The detail screen confirms receipt of the résumé and shows each recruiting stage.",
+        "listing": "Employers enter a job title and choose which degree programs to target.",
+        "limits": "Employers set the work arrangement, number of openings and application limit."
+      },
+      "systech-uam": {
+        "role": "Web development contributor",
+        "description": "I helped build the official website for SYSTECH, UAM’s technology festival.",
+        "longDescription": "SYSTECH attendees need to check the schedule, find the venue and register. Universidad Americana brings these details together on the festival website.",
+        "approach": "I first attended SYSTECH in 2023. From March to June 2025, I helped develop the festival’s official website at UAM. Our team worked across the site and reviewed its sections together.",
+        "stackNote": "The site runs on WordPress. Its navigation separates current event information from the archive of past editions.",
+        "result": "Visitors can still find the 2025 edition through the site’s archive. The page features an event recap, speaker highlights and a photo gallery.",
+        "archive": "The 2025 event page in the official SYSTECH archive."
       },
       "sistemapos-erp": {
-        "description": "Web Point of Sale & Inventory Control System | React, Node.js, Prisma, SQL Server.",
-        "longDescription": "Comprehensive web system for product management, real-time inventory tracking, sales recording, and administrative reporting. Implemented JWT authentication and Role-Based Access Control (RBAC).",
-        "approach": "Structured relational database in SQL Server using Prisma ORM for fast queries, referential integrity, and data consistency in point-of-sale operations.",
-        "takeaway1": "Fast, responsive interface in React with Tailwind CSS for streamlined sales operations.",
-        "takeaway2": "Robust JWT token authentication and role-based permissions for admins and cashiers.",
-        "takeaway3": "Relational database modeling in Microsoft SQL Server with Prisma ORM.",
-        "stackNote": "React.js, Node.js, Express.js, Prisma ORM, Microsoft SQL Server, and Tailwind CSS.",
-        "result": "Production-ready system optimizing inventory management and reporting."
+        "description": "Point of sale with inventory tracking, cash management and Excel reports.",
+        "longDescription": "Each sale affects stock, the cash drawer and sales reports. The challenge was to keep those records in sync even when customers bought on credit.",
+        "approach": "I designed the checkout flow so cashiers can find products, check availability and calculate change on one screen.",
+        "takeaway1": "Cashiers can scan barcodes, adjust quantities and apply discounts to individual items.",
+        "takeaway2": "The server checks stock and deducts the units sold. Credit sales go into accounts receivable.",
+        "takeaway3": "The dashboard shows sales trends, payment methods and which items need restocking.",
+        "stackNote": "I used React and Zustand for the cart, Recharts for the charts and Express for the API. With Prisma, I grouped the sale and stock update into a single PostgreSQL transaction.",
+        "result": "Staff can issue receipts and review each shift. They can preview and export Excel reports for sales, inventory, cash reconciliation and accounts receivable.",
+        "galleryLabel": "Local demo with sample data",
+        "views": {
+          "checkout": "Checkout",
+          "inventory": "Inventory",
+          "dashboard": "Dashboard",
+          "reports": "Reports"
+        },
+        "checkout": "The register calculates C$187 in change for a C$313 purchase paid with C$500.",
+        "inventory": "The inventory lists each product’s SKU, stock level, price and unit of measure.",
+        "dashboard": "Sales trends, payment methods and low-stock alerts appear together on the dashboard.",
+        "reports": "Staff can preview sales by receipt before exporting to Excel.",
+        "role": "Full-stack development",
+        "qaTitle": "How much change should the cashier give back?",
+        "qaSetup": "I added one coffee, two cartons of milk and a loaf of bread to the cart for a total of C$313. I tested exact payment, then changed the cash received without changing the cart.",
+        "qa": {
+          "exact": {
+            "input": "Paid C$313",
+            "output": "C$0 change"
+          },
+          "change": {
+            "input": "Paid C$500",
+            "output": "C$187 change"
+          }
+        },
+        "qaCaption": "Both results matched the expected change. This interface test used sample data and did not record a sale."
       }
-    }
+    },
+    "enlarge": "Enlarge screenshot",
+    "qaLabel": "Functional testing"
   },
   "contact": {
     "label": "Contact",
@@ -183,7 +289,7 @@
     }
   },
   "footer": {
-    "copyright": "Hoowerts Gross — Junior Software Developer",
+    "copyright": "Hoowerts Gross — Full-stack development, mobile and QA",
     "source": "Web Portfolio — Masaya / Managua, Nicaragua"
   }
 }

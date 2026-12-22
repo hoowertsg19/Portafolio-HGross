@@ -2,11 +2,10 @@
 import { skills, skillCategories } from '~/data/skills'
 
 const activeSkill = defineModel<string | null>('activeSkill', { default: null })
-const { locale } = useI18n()
+const { locale, t } = useI18n()
 const labels = computed(() => locale.value === 'es'
   ? { title: 'Un universo de posibilidades', hint: 'Arrastra para explorar', label: 'Esfera interactiva de tecnologías', pause: 'Pausar rotación', play: 'Activar rotación', keys: 'Usa las flechas para girar y Tab para explorar las tecnologías.', count: 'tecnologías conectadas' }
   : { title: 'A universe of possibilities', hint: 'Drag to explore', label: 'Interactive technology sphere', pause: 'Pause rotation', play: 'Start rotation', keys: 'Use arrow keys to rotate and Tab to explore technologies.', count: 'connected technologies' })
-const category = computed(() => skillCategories.find(group => group.items.some(skill => skill.name === activeSkill.value))?.category)
 const root = ref<HTMLElement | null>(null)
 const canvas = ref<HTMLCanvasElement | null>(null)
 const nodes = ref<HTMLButtonElement[]>([])
@@ -15,6 +14,10 @@ const reduced = ref(false)
 const dragging = ref(false)
 const focused = ref<string | null>(null)
 const selected = computed(() => focused.value || activeSkill.value)
+const category = computed(() => {
+  const group = skillCategories.find(group => group.items.some(skill => skill.name === selected.value))
+  return group ? t(`skills.categories.${group.category}`) : ''
+})
 const points = skills.map((skill, index) => {
   const y = 1 - 2 * (index + 0.5) / skills.length
   const theta = index * Math.PI * (3 - Math.sqrt(5))

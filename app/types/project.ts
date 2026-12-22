@@ -1,6 +1,7 @@
 export interface ProjectImage {
   src: string
   cover?: boolean
+  captionKey?: string
 }
 
 export type BentoSize = 'l' | 'm' | 's'
@@ -13,7 +14,10 @@ export interface ProjectStat {
 export interface Project {
   slug: string
   title: string
+  category: 'freelance' | 'personal' | 'university'
   images: ProjectImage[]
+  gallerySize?: { width: number, height: number }
+  demoVideo?: string
   technologies: string[]
   url?: string
   agency?: { name: string, url: string }

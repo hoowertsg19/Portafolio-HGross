@@ -11,12 +11,12 @@ const configs = [
   {
     lang: 'es',
     output: 'og-image-es.jpg',
-    label: 'Desarrollador de Software Junior',
+    label: 'Desarrollo full stack, móvil y QA',
   },
   {
     lang: 'en',
     output: 'og-image-en.jpg',
-    label: 'Junior Software Developer',
+    label: 'Full-stack development, mobile and QA',
   },
 ]
 
@@ -25,9 +25,9 @@ function buildHtml(config: typeof configs[0]) {
 <html>
 <head>
 <meta charset="UTF-8">
-<link rel="preload" as="style" href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&display=swap" />
-<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&display=swap" />
 <style>
+  @font-face { font-family: "Clash Display"; font-weight: 700; src: url(data:font/woff2;base64,${fs.readFileSync("public/fonts/ClashDisplay-Bold.woff2").toString("base64")}); }
+  @font-face { font-family: "Clash Display"; font-weight: 500; src: url(data:font/woff2;base64,${fs.readFileSync("public/fonts/ClashDisplay-Medium.woff2").toString("base64")}); }
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
   body {
@@ -65,7 +65,7 @@ function buildHtml(config: typeof configs[0]) {
   .label {
     font-size: 34px;
     font-weight: 500;
-    color: #6b7fa8;
+    color: #a9badb;
   }
 
   .right {
@@ -105,7 +105,7 @@ function buildHtml(config: typeof configs[0]) {
 }
 
 async function generate() {
-  const browser = await chromium.launch()
+  const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH })
   const page = await browser.newPage()
   await page.setViewportSize({ width: 1200, height: 630 })
 

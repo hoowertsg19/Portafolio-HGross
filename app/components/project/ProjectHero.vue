@@ -80,9 +80,12 @@ onUnmounted(() => {
     </div>
 
     <div class="project-hero-content">
-      <div class="project-hero-meta-top" aria-hidden="true">
-        <span class="project-hero-rule" />
-        <span class="project-hero-tag">{{ project.year ?? '' }}</span>
+      <div class="project-hero-meta-top flex-wrap">
+        <span class="inline-flex items-center gap-3">
+          <span class="project-hero-rule" aria-hidden="true" />
+          <span class="project-hero-tag">{{ project.year ?? '' }}</span>
+        </span>
+        <span class="project-hero-category font-semibold tracking-wider text-[var(--hero-fg)]">{{ t(`projects.categories.${project.category}`) }}</span>
         <span v-if="project.role || roleText" class="project-hero-tag">{{ roleText || project.role }}</span>
       </div>
 

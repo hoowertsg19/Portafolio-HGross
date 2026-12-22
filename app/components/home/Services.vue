@@ -4,14 +4,11 @@ import { SERVICE_COLORS } from '~/lib/colors'
 const { t } = useI18n()
 const { letterReveal, wordReveal, servicesReveal } = useScrollAnimation()
 
-// Label — word by word reveal
-letterReveal('.services-label')
-
-// Title — word by word reveal
-wordReveal('.services-title', 0.2)
-
-// Cards + icons timeline
-servicesReveal('.services-grid')
+if (import.meta.client && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  letterReveal('.services-label')
+  wordReveal('.services-title', 0.2)
+  servicesReveal('.services-grid')
+}
 
 const services = Object.keys(SERVICE_COLORS).map(key => ({ key, color: SERVICE_COLORS[key] }))
 </script>

@@ -2,6 +2,7 @@
 import { gsap } from 'gsap'
 
 const { locale, setLocale, t } = useI18n()
+const localePath = useLocalePath()
 const { applyMagnetic } = useMagnetic()
 const { scrollTo: lenisScrollTo } = useLenis()
 
@@ -40,7 +41,7 @@ function scrollTo(href: string) {
   isMenuOpen.value = false
 
   if (isProjectPage.value) {
-    navigateTo(`/${id === 'home' ? '' : `#${id}`}`)
+    navigateTo(localePath(id === 'home' ? '/' : `/#${id}`))
     return
   }
 
@@ -156,7 +157,7 @@ onMounted(() => {
     <div class="mx-auto flex max-w-[1280px] items-center px-4 py-2 nav:px-8 nav:py-5">
       <!-- Left: logo + nav links -->
       <div class="hidden items-center gap-8 nav:flex">
-        <NuxtLink to="/" class="nav-item font-display text-2xl font-bold tracking-tight text-foreground">
+        <NuxtLink :to="localePath('/')" class="nav-item font-display text-2xl font-bold tracking-tight text-foreground">
           hg<span class="text-primary transition-colors duration-[2000ms]">.</span>
         </NuxtLink>
         <a
@@ -172,7 +173,7 @@ onMounted(() => {
       </div>
 
       <!-- Mobile: logo + CTA left -->
-      <NuxtLink to="/" class="font-display text-2xl font-bold tracking-tight text-foreground nav:hidden">
+      <NuxtLink :to="localePath('/')" class="font-display text-2xl font-bold tracking-tight text-foreground nav:hidden">
         hg<span class="text-primary transition-colors duration-[2000ms]">.</span>
       </NuxtLink>
       <a

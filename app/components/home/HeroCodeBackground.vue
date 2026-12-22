@@ -42,28 +42,8 @@ let subSplitY = 0 // Y coordinate separating name from subtitle for solid text c
 
 // Letter reveal animation state
 const NAME_TEXT = 'HOOWERTS GROSS'
-const ALL_SUB_TEXTS = [
-  'FULLSTACK DEVELOPER',
-  'PRODUCT-MINDED DEVELOPER',
-  'TECH LEAD ON DEMAND',
-  'FRONT-END EXPERT',
-  'MERGE CONFLICT THERAPIST',
-  'STACKOVERFLOW SURVIVOR',
-  'STARTUP ALLY',
-  'ROI CHASER',
-  'E-COMMERCE SPECIALIST',
-  'AI-AUGMENTED DEVELOPER',
-  'DEPLOYMENT FRIDAY WARRIOR',
-  'BUG WHISPERER',
-  'INFINITE LOOP BREAKER',
-  'GIT MERGE SURVIVOR',
-  'PIXEL PERFECTIONIST',
-  'CSS WIZARD',
-  'COFFEE TO CODE CONVERTER',
-  'DARK MODE ADVOCATE',
-  'CTRL+Z CHAMPION',
-]
-let SUB_TEXTS = ALL_SUB_TEXTS
+const { t } = useI18n()
+const SUB_TEXTS = [t('hero.fullStack'), t('hero.mobile'), t('hero.qa'), t('hero.software')]
 let currentSubIndex = 0
 let currentSubText = SUB_TEXTS[0]!
 
@@ -109,8 +89,8 @@ function buildMaskUrl(cssW: number, cssH: number) {
   ctx.clearRect(0, 0, cssW, cssH)
 
   const isMobileSplit = cssW < 600
-  const nameFontSize = Math.max(48, Math.min(cssW * 0.09, 180))
-  const subFontSize = nameFontSize * 0.45
+  const nameFontSize = Math.max(44, Math.min(cssW * 0.09, cssH * 0.22, 180))
+  let subFontSize = nameFontSize * 0.45
   const nameLineGap = isMobileSplit ? nameFontSize * 0.15 : 0
   const nameY = cssH / 2 - (isMobileSplit ? nameFontSize * 1.0 : 0)
   const name2Y = nameY + nameFontSize + nameLineGap
@@ -128,10 +108,19 @@ function buildMaskUrl(cssW: number, cssH: number) {
   const _nw1 = ctx.measureText(nameLine1).width
   const _nw2 = nameLine2 ? ctx.measureText(nameLine2).width : 0
   const _nw = Math.max(_nw1, _nw2)
-  ctx.font = `700 ${subFontSize}px 'Satoshi', sans-serif`
-  ctx.letterSpacing = '0.3em'
-  const _sw = ctx.measureText(currentSubText).width
-  const totalW = Math.max(_nw, _sw)
+  // Measure each glyph as drawn so longer subtitles stay centered on small screens.
+  const tracking = isMobileSplit ? '0.16em' : '0.3em'
+  ctx.letterSpacing = tracking
+  const measureSubtitle = () => {
+    ctx.font = `700 ${subFontSize}px 'Satoshi', sans-serif`
+    return Array.from(currentSubText).reduce((width, char) => width + ctx.measureText(char).width, 0)
+  }
+  let subWidth = measureSubtitle()
+  if (subWidth > cssW * 0.9) {
+    subFontSize *= cssW * 0.9 / subWidth
+    subWidth = measureSubtitle()
+  }
+  const totalW = Math.max(_nw, subWidth)
   textBounds.x = (cssW - totalW) / 2
   textBounds.y = nameY - nameFontSize
   textBounds.w = totalW
@@ -190,19 +179,10 @@ function buildMaskUrl(cssW: number, cssH: number) {
     if (isMobileSplit && lineIdx === 0) globalCharIdx++ // skip the space
   }
 
-  // Auto-shrink subtitle if it overflows
-  const maxSubWidth = cssW * 0.9
-  let actualSubFontSize = subFontSize
-  ctx.font = `700 ${actualSubFontSize}px 'Satoshi', sans-serif`
-  ctx.letterSpacing = '0.3em'
-  let subWidth = ctx.measureText(currentSubText).width
-  while (subWidth > maxSubWidth && actualSubFontSize > 10) {
-    actualSubFontSize -= 1
-    ctx.font = `700 ${actualSubFontSize}px 'Satoshi', sans-serif`
-    subWidth = ctx.measureText(currentSubText).width
-  }
+  ctx.font = `700 ${subFontSize}px 'Satoshi', sans-serif`
+  ctx.letterSpacing = tracking
   let cursorX = (cssW - subWidth) / 2
-  const subRevealH = actualSubFontSize * 1.4
+  const subRevealH = subFontSize * 1.4
 
   for (let i = 0; i < currentSubText.length; i++) {
     const lp = letterProgress[NAME_TEXT.length + i]!
@@ -327,7 +307,7 @@ function startLetterReveal() {
 }
 
 function startSubtitleCycle() {
-  const INTERVAL = 3000
+  const INTERVAL = 4200
   const cycleNext = () => {
     const len = currentSubText.length
     subAnimating = true
@@ -352,7 +332,10 @@ function startSubtitleCycle() {
           duration: 0.5,
           ease: 'power2.out',
           stagger: 0.025,
-          onComplete: () => { subAnimating = false },
+          onComplete: () => {
+            subAnimating = false
+            maskDirty = true
+          },
         })
         gsap.to(solidSubOpacity, { value: 1, duration: 0.6, ease: 'power2.out', delay: 0.3 })
       },
@@ -716,13 +699,6 @@ onMounted(() => {
 
   // Detect mobile/touch device
   isMobile.value = 'ontouchstart' in window || window.innerWidth < 768
-
-  // Filter long subtitles on small screens
-  if (window.innerWidth < 768) {
-    SUB_TEXTS = ALL_SUB_TEXTS.filter(t => t.length <= 20)
-    currentSubIndex = 0
-    currentSubText = SUB_TEXTS[0]!
-  }
 
   // Hide bright + hover canvas on mobile or perf mode (reduces GPU work)
   if (isMobile.value || isPerfMode) {

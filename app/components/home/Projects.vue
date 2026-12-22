@@ -8,7 +8,7 @@ const featuredProjects = computed(() => projects.filter(p => p.featured))
 </script>
 
 <template>
-  <section id="projects" class="relative">
+  <section id="projects" class="relative pt-6 nav:pt-28" tabindex="-1">
     <!-- Section header -->
     <div class="projects-content relative z-10 mx-auto max-w-7xl px-4 md:px-8">
       <div class="mb-12 nav:mb-16">

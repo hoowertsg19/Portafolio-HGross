@@ -56,7 +56,7 @@ onUnmounted(() => {
     <ul class="project-stats-list">
       <li v-for="(s, i) in stats" :key="i" class="project-stat-wrap">
         <div class="project-stat">
-          <span class="project-stat-value">{{ s.value }}</span>
+          <span class="project-stat-value">{{ statLabel(s.value) }}</span>
           <span class="project-stat-label">{{ statLabel(s.label) }}</span>
         </div>
       </li>

@@ -3,6 +3,7 @@ import { projects } from '~/data/projects'
 
 const props = defineProps<{ slug: string }>()
 const { t } = useI18n()
+const localePath = useLocalePath()
 
 const featured = computed(() => projects.filter(p => p.featured))
 const currentIdx = computed(() => featured.value.findIndex(p => p.slug === props.slug))
@@ -23,7 +24,7 @@ const next = computed(() => {
       <!-- Previous -->
       <NuxtLink
         v-if="prev"
-        :to="`/projets/${prev.slug}`"
+        :to="localePath(`/projets/${prev.slug}`)"
         data-cursor-project
         :data-cursor-text="t('projects.previous')"
         class="project-footer-card project-footer-card--prev"
@@ -33,13 +34,14 @@ const next = computed(() => {
           <span class="project-footer-arrow project-footer-arrow--left" aria-hidden="true">←</span>&nbsp;{{ t('projects.previous') }}
         </span>
         <span class="project-footer-title text-balance">{{ prev.title }}</span>
+        <span class="text-sm font-medium">{{ t(`projects.categories.${prev.category}`) }}</span>
         <span class="project-footer-tags">
           <span v-for="tech in prev.technologies.slice(0, 3)" :key="tech">{{ tech }}</span>
         </span>
       </NuxtLink>
       <NuxtLink
         v-else
-        to="/#projects"
+        :to="localePath('/#projects')"
         data-cursor-hover
         class="project-footer-card project-footer-card--all"
       >
@@ -52,7 +54,7 @@ const next = computed(() => {
       <!-- Next -->
       <NuxtLink
         v-if="next"
-        :to="`/projets/${next.slug}`"
+        :to="localePath(`/projets/${next.slug}`)"
         data-cursor-project
         :data-cursor-text="t('projects.next')"
         class="project-footer-card project-footer-card--next"
@@ -62,13 +64,14 @@ const next = computed(() => {
           {{ t('projects.next') }}&nbsp;<span class="project-footer-arrow project-footer-arrow--right" aria-hidden="true">→</span>
         </span>
         <span class="project-footer-title text-balance">{{ next.title }}</span>
+        <span class="text-sm font-medium">{{ t(`projects.categories.${next.category}`) }}</span>
         <span class="project-footer-tags">
           <span v-for="tech in next.technologies.slice(0, 3)" :key="tech">{{ tech }}</span>
         </span>
       </NuxtLink>
       <NuxtLink
         v-else
-        to="/#projects"
+        :to="localePath('/#projects')"
         data-cursor-hover
         class="project-footer-card project-footer-card--all project-footer-card--right"
       >

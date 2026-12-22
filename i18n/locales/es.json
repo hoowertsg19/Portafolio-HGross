@@ -1,7 +1,7 @@
 {
   "seo": {
-    "title": "Hoowerts Gross — Desarrollador de Software Junior",
-    "description": "Estudiante de 5to año de Ingeniería en Sistemas (UAM) y Desarrollador de Software Junior. Especializado en Flutter, React, Next.js, Node.js y SQL Server."
+    "title": "Hoowerts Gross — Desarrollo full stack, móvil y QA",
+    "description": "Desarrollador web y móvil en Nicaragua. Creé el catálogo y el panel de Andrea’s Joyas y completé 700 horas de QA del WMS en Milla Logística."
   },
   "nav": {
     "home": "Inicio",
@@ -26,44 +26,69 @@
   },
   "hero": {
     "name": "HOOWERTS GROSS",
-    "baseline": "Estudiante de 5to año de Ingeniería en Sistemas (UAM) | Desarrollador de Software Junior enfocado en crear soluciones web y móviles sólidas, escalables y orientadas a resultados.",
+    "fullStack": "DESARROLLADOR FULL STACK",
+    "mobile": "DESARROLLADOR MÓVIL",
+    "qa": "QA TESTER",
+    "baseline": "Desarrollador full stack y móvil con experiencia en QA funcional.",
     "location": "Masaya / Managua, Nicaragua • Disponible para oportunidades presenciales y en remoto.",
-    "ariaLabel": "Inicio: presentación de Hoowerts Gross, desarrollador de software junior"
+    "ariaLabel": "Presentación de Hoowerts Gross",
+    "software": "DESARROLLADOR DE SOFTWARE",
+    "projects": "Ver proyectos",
+    "download": "Descargar CV"
   },
   "about": {
-    "title": "Estudiante de 5to año de Ingeniería en Sistemas y Desarrollador de Software Junior.",
-    "p1": "Estudiante de 5to año de Ingeniería en Sistemas en la Universidad Americana (UAM), con sólida formación académica y práctica en desarrollo de software web y móvil. Experiencia en proyectos aplicando tecnologías como Flutter, React, Next.js, Node.js y bases de datos relacionales (SQL Server, PostgreSQL) con Prisma ORM.",
-    "p2": "Proactivo, con capacidad de aprendizaje rápido y altamente motivado por integrarme a un equipo profesional para aportar valor en el ciclo de vida del software y continuar ampliando mi experiencia en la industria tecnológica.",
-    "p3": "Cuento con certificación Scrum Foundation Professional Certificate (SFPC) por CertiProf (2024), con bases sólidas en metodologías ágiles, arquitectura MVC, programación orientada a objetos (POO) y modelado estructurado de datos.",
+    "title": "Desarrollo web y móvil con experiencia en QA.",
+    "p1": "Soy Hoowerts Gross, desarrollador full stack y móvil en Nicaragua. Finalicé mis estudios de Ingeniería en Sistemas de Información en la Universidad Americana (UAM) al presentar mi tesis en diciembre de 2026.",
+    "p2": "Desarrollo aplicaciones web con React, TypeScript y Node.js, y aplicaciones móviles con Flutter. También diseño bases de datos en PostgreSQL y creo APIs REST para conectar las aplicaciones con los datos que necesitan.",
+    "p3": "Durante 700 horas de prácticas en aseguramiento de la calidad aprendí a detectar errores y comprobar las correcciones. Hoy aplico esa experiencia al programar. Estoy abierto a oportunidades de desarrollo full stack, backend o móvil en Nicaragua y con equipos internacionales en remoto.",
     "cvLabel": "Currículum",
     "cvDescription": "Descarga mi CV actualizado en el idioma que prefieras.",
     "cvSpanish": "CV en español",
     "cvEnglish": "CV en inglés",
     "label": "Sobre mí",
-    "experienceLabel": "Educación y Trayectoria",
-    "exp1": {
+    "experienceLabel": "Experiencia",
+    "educationLabel": "Formación y certificaciones",
+    "uam": {
       "company": "Universidad Americana (UAM)",
-      "role": "Ingeniería en Sistemas (5to Año)",
-      "period": "2022 — Presente",
-      "clients": "2do Lugar Feria de Proyectos Tecnológicos UAM 2024"
+      "role": "Ingeniería en Sistemas de Información",
+      "period": "Feb 2022 – Dic 2026",
+      "clients": "Segundo lugar en la Feria de Proyectos Tecnológicos UAM 2024 con UAM Connect."
     },
-    "exp2": {
-      "company": "UAM Connect",
-      "role": "Desarrollo Móvil & Web (Flutter / Node.js)",
-      "period": "2024",
-      "clients": "Gestión de Pasantías y Empleo Universitario"
+    "uipath": {
+      "company": "UiPath",
+      "role": "RPA Developer Foundation - Spanish",
+      "period": "15 oct 2024",
+      "clients": "Diploma de finalización del programa de automatización robótica de procesos (RPA)."
     },
-    "exp3": {
-      "company": "SistemaPOS-ERP",
-      "role": "Desarrollo Fullstack (React / Prisma / SQL Server)",
-      "period": "2024",
-      "clients": "Control de Inventario y Ventas en Tiempo Real"
-    },
-    "exp4": {
+    "scrum": {
       "company": "CertiProf",
       "role": "Certificación Scrum (SFPC)",
       "period": "2024",
-      "clients": "Metodologías Ágiles & Gestión de Proyectos"
+      "clients": "Metodologías ágiles y gestión de proyectos."
+    },
+    "connect": {
+      "company": "UAM Connect",
+      "role": "Desarrollo de la bolsa de trabajo de la UAM",
+      "period": "Ene 2026 – Actualidad",
+      "clients": "Aplicación móvil y API para buscar vacantes y dar seguimiento a las postulaciones."
+    },
+    "milla": {
+      "company": "Milla Logística S.A.",
+      "role": "Pasante de QA",
+      "period": "Mar – Jul 2026",
+      "clients": "700 horas de prácticas en pruebas funcionales manuales y seguimiento de incidencias del WMS."
+    },
+    "andreas": {
+      "company": "Andrea’s Joyas y Relojes",
+      "role": "Desarrollo full stack",
+      "period": "2026",
+      "clients": "Catálogo público, inventario y seguimiento de cotizaciones."
+    },
+    "independent": {
+      "company": "Desarrollador de software freelance",
+      "role": "Nicaragua",
+      "period": "2024 – Actualidad",
+      "clients": "Aplicaciones web y soporte técnico para comercios locales."
     }
   },
   "services": {
@@ -87,23 +112,37 @@
         "desc": "Certificado en Scrum (SFPC), habituado al trabajo colaborativo en sprints, estimación de tareas, control de versiones con Git/GitHub y mejora continua."
       },
       "ai": {
-        "title": "Integración y Herramientas Modernas",
-        "desc": "Manejo de Docker, Postman para pruebas de endpoints, VS Code, Android Studio y plataformas cloud como Supabase, Firebase y Vercel."
+        "title": "Revisión de código",
+        "desc": "Reviso cambios con ayuda de Codex, compruebo cómo afectan a otras partes del sistema y pruebo los casos que podrían fallar."
       },
       "team": {
-        "title": "Compromiso y Aprendizaje Rápido",
-        "desc": "Capacidad de adaptación a nuevos stacks y arquitecturas de software, actitud proactiva, comunicación clara y enfoque en resolución de problemas."
+        "title": "Pruebas funcionales y QA",
+        "desc": "Comparo el comportamiento del sistema con los requisitos, registro los pasos para reproducir errores y verifico las correcciones con el equipo."
       }
     }
   },
   "skills": {
     "label": "Stack Técnico",
-    "title": "Tecnologías y herramientas que utilizo en mis proyectos."
+    "title": "Tecnologías y herramientas que utilizo en mis proyectos.",
+    "categories": {
+      "frontend": "Frontend y móvil",
+      "backend": "Backend y APIs",
+      "databases": "Bases de datos",
+      "tools": "Herramientas y métodos"
+    },
+    "aiTitle": "Desarrollo asistido por IA",
+    "aiWorkflow": "Uso Codex para seguir la lógica de una función, comparar formas de simplificarla y diseñar pruebas. En el punto de venta comprobé el cálculo del cambio con dos pagos para la misma compra.",
+    "qaLink": "Ver las pruebas de caja"
   },
   "projects": {
+    "categories": {
+      "freelance": "Freelance",
+      "personal": "Proyecto personal",
+      "university": "Proyecto universitario"
+    },
     "label": "Proyectos",
-    "title": "Proyectos destacados y académicos.",
-    "titleSuffix": "Soluciones reales con código limpio y buenas prácticas.",
+    "title": "Aplicaciones para comercios",
+    "titleSuffix": "y la comunidad universitaria.",
     "view": "Ver",
     "back": "Volver",
     "madeWith": "Construido con",
@@ -121,27 +160,94 @@
     "madeWithAgency": "En colaboración con",
     "imageAlt": "{project} — captura de pantalla {n} ({tech})",
     "items": {
+      "andreas-joyas": {
+        "role": "Desarrollo full stack",
+        "description": "Catálogo de joyería y panel de inventario, ventas y cotizaciones por WhatsApp.",
+        "longDescription": "Una foto puede mostrar varios anillos. Si un cliente envía una captura por WhatsApp, ¿cómo sabe la tienda qué diseño quiere? El reto era mantener la referencia de cada pieza desde la selección en la web hasta la cotización en tienda.",
+        "approach": "Desarrollé dos aplicaciones en un mismo repositorio. El catálogo ayuda a elegir las piezas y el panel reúne la información que el equipo necesita para responder.",
+        "takeaway1": "El cliente filtra por categoría o quilataje, marca el diseño en la foto y añade las piezas a su selección.",
+        "takeaway2": "Al consultar, la web prepara un mensaje de WhatsApp con las referencias y envía la selección al panel.",
+        "takeaway3": "El equipo puede revisar existencias, seguir la cotización y registrar ventas o abonos según sus permisos.",
+        "stackNote": "Usé Astro para generar las páginas públicas del catálogo y Next.js para el panel privado. Ambas aplicaciones usan TypeScript. Supabase gestiona el acceso y almacena los productos y las consultas en PostgreSQL.",
+        "result": "El catálogo está publicado en andreasjoyas.com. La tienda puede identificar el diseño elegido y retomar la consulta sin pedir al cliente que vuelva a describir la pieza.",
+        "catalog": "Catálogo público con selección de piezas y consulta por WhatsApp.",
+        "panel": "Panel de gestión con datos ficticios de inventario y cotizaciones."
+      },
       "uam-connect": {
-        "description": "Aplicación Móvil y Web de Gestión de Pasantías y Empleo universitario con Flutter y Node.js.",
-        "longDescription": "Aplicación móvil multiplataforma desarrollada en Flutter orientada a facilitar la búsqueda y postulación a ofertas laborales y pasantías para la comunidad universitaria de la UAM. Backend con API REST en Node.js y Express para administración de usuarios, vacantes y solicitudes.",
-        "approach": "Diseño centrado en el estudiante universitario y reclutadores para agilizar el flujo de contratación, con arquitectura limpia y comunicación cliente-servidor mediante API REST.",
-        "takeaway1": "Desarrollo de app móvil multiplataforma en Flutter con interfaces reactivas y componentes reutilizables.",
-        "takeaway2": "Implementación de API REST en Node.js y Express con endpoints seguros para usuarios, ofertas y postulaciones.",
-        "takeaway3": "Galardonado con el 2do Lugar en la Feria de Proyectos Tecnológicos UAM 2024.",
-        "stackNote": "Flutter y Dart en el frontend móvil, Node.js + Express en backend, y arquitectura RESTful.",
-        "result": "Proyecto premiado con el 2do Lugar en la Feria de Proyectos Tecnológicos de la UAM 2024 por su impacto y viabilidad técnica."
+        "description": "Bolsa de empleo y pasantías para estudiantes y empresas de la comunidad UAM.",
+        "longDescription": "Después de enviar su CV, un estudiante necesita saber si su solicitud llegó y en qué etapa está. Por su parte, la empresa necesita controlar cuántas candidaturas puede revisar para cada vacante.",
+        "approach": "Conecté el proceso de publicación de vacantes con el seguimiento de cada postulación.",
+        "takeaway1": "La empresa elige las carreras a las que dirige la oferta y define la modalidad y el límite de solicitudes.",
+        "takeaway2": "El estudiante busca oportunidades, envía el CV y puede consultar qué archivo compartió.",
+        "takeaway3": "La vista de postulaciones separa los procesos abiertos de los cerrados y muestra cuáles llegaron a entrevista.",
+        "stackNote": "Desarrollé la aplicación móvil en Flutter y Dart. La API REST en Node.js y Express gestiona perfiles, vacantes y postulaciones.",
+        "result": "UAM Connect obtuvo el segundo lugar en la Feria de Proyectos Tecnológicos de la UAM en 2024.",
+        "role": "Desarrollo móvil y backend",
+        "stats": {
+          "award": "2.º lugar",
+          "fair": "Feria UAM 2024",
+          "mobile": "Aplicación móvil",
+          "auth": "Autenticación"
+        },
+        "galleryLabel": "UAM Connect en el móvil",
+        "views": {
+          "applications": "Solicitudes",
+          "status": "Estado",
+          "listing": "Vacante",
+          "limits": "Cupos"
+        },
+        "applications": "El estudiante puede filtrar sus postulaciones por estado y ver si pasó a entrevista.",
+        "status": "El detalle confirma el envío del CV y muestra las etapas del proceso.",
+        "listing": "La empresa escribe el título de la vacante y selecciona las carreras a las que se dirige.",
+        "limits": "La empresa define la modalidad, el número de cupos y el límite de postulaciones."
+      },
+      "systech-uam": {
+        "role": "Colaboración en desarrollo web",
+        "description": "Colaboré en el desarrollo del portal oficial de SYSTECH, el festival de tecnología de la UAM.",
+        "longDescription": "Quienes asisten a SYSTECH necesitan consultar el programa, encontrar la sede e inscribirse. La Universidad Americana reúne esa información en el portal del festival.",
+        "approach": "En 2023 conocí SYSTECH como asistente. De marzo a junio de 2025 colaboré en la programación del portal oficial del festival. El equipo trabajó en conjunto en el desarrollo y la revisión de las distintas secciones del sitio.",
+        "stackNote": "El portal utiliza WordPress. La navegación separa la información de la edición vigente del archivo de años anteriores.",
+        "result": "La edición de 2025 se puede consultar desde el menú de ediciones. Su página conserva el resumen de la jornada, los ponentes destacados y la galería de fotos.",
+        "archive": "Página de la edición 2025 en el archivo oficial de SYSTECH."
       },
       "sistemapos-erp": {
-        "description": "Sistema Web de Punto de Venta y Control de Inventario con React, Node.js, Prisma y SQL Server.",
-        "longDescription": "Sistema web integral para la gestión de productos, inventario en tiempo real, registro de ventas y reportes administrativos. Implementación de autenticación JWT y control de acceso basado en roles (RBAC).",
-        "approach": "Estructuración de base de datos relacional en SQL Server mediante Prisma ORM para consultas rápidas, integridad y consistencia de datos en operaciones críticas de inventario.",
-        "takeaway1": "Diseño de interfaz responsiva y rápida en React con Tailwind CSS para agilizar ventas en caja.",
-        "takeaway2": "Autenticación robusta con tokens JWT y control de acceso por roles para administradores y cajeros.",
-        "takeaway3": "Estructuración y optimización de base de datos relacional en Microsoft SQL Server con Prisma ORM.",
-        "stackNote": "React.js, Node.js, Express.js, Prisma ORM, Microsoft SQL Server y Tailwind CSS.",
-        "result": "Sistema funcional para optimización de inventarios, generación de reportes y reducción de tiempos de atención."
+        "description": "Punto de venta con inventario, control de caja y reportes de ventas en Excel.",
+        "longDescription": "Una venta cambia las existencias, el saldo de caja y los reportes del negocio. El reto era mantener esos registros al día desde una sola operación, incluso cuando el cliente compra a crédito.",
+        "approach": "Diseñé el flujo de caja para que el vendedor pueda buscar un producto, comprobar su disponibilidad y calcular el cambio sin salir de la pantalla de venta.",
+        "takeaway1": "El carrito permite escanear códigos de barras, ajustar cantidades y aplicar descuentos por producto.",
+        "takeaway2": "Al confirmar una venta, el servidor valida el stock y descuenta las unidades. Las ventas a crédito se registran como cuentas por cobrar.",
+        "takeaway3": "El panel permite comparar ventas por fecha, consultar los métodos de pago y detectar productos que necesitan reposición.",
+        "stackNote": "Usé React y Zustand para el carrito, Recharts para los gráficos y Express para la API. Con Prisma agrupé la venta y el descuento de inventario en una transacción de PostgreSQL.",
+        "result": "El personal puede emitir comprobantes y revisar las operaciones de cada turno. Los reportes incluyen ventas, inventario, arqueos de caja y cuentas por cobrar, con vista previa y exportación a Excel.",
+        "galleryLabel": "Sistema en local con datos de prueba",
+        "views": {
+          "checkout": "Caja",
+          "inventory": "Inventario",
+          "dashboard": "Panel",
+          "reports": "Reportes"
+        },
+        "checkout": "La caja calcula C$187 de cambio al recibir C$500 por una compra de C$313.",
+        "inventory": "El inventario muestra el código, las existencias, el precio y la unidad de cada producto.",
+        "dashboard": "El panel reúne las ventas del período, los métodos de pago y las alertas de stock.",
+        "reports": "Vista previa de las ventas por comprobante antes de exportarlas a Excel.",
+        "role": "Desarrollo full stack",
+        "qaTitle": "¿Cuánto cambio debe devolver la caja?",
+        "qaSetup": "Agregué un café, dos leches y un pan al carrito. El total fue de C$313. Probé el pago exacto y luego cambié el efectivo recibido sin modificar la compra.",
+        "qa": {
+          "exact": {
+            "input": "Pago de C$313",
+            "output": "C$0 de cambio"
+          },
+          "change": {
+            "input": "Pago de C$500",
+            "output": "C$187 de cambio"
+          }
+        },
+        "qaCaption": "Ambos resultados coincidieron con el cálculo esperado. Prueba de interfaz con datos ficticios, sin registrar una venta."
       }
-    }
+    },
+    "enlarge": "Ampliar captura",
+    "qaLabel": "Pruebas funcionales"
   },
   "contact": {
     "label": "Contacto",
@@ -183,7 +289,7 @@
     }
   },
   "footer": {
-    "copyright": "Hoowerts Gross — Desarrollador de Software Junior",
+    "copyright": "Hoowerts Gross — Desarrollo full stack, móvil y QA",
     "source": "Portafolio Web — Masaya / Managua, Nicaragua"
   }
 }

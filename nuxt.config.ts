@@ -1,6 +1,6 @@
 import tailwindcss from '@tailwindcss/vite'
 
-const siteUrl = process.env.NUXT_PUBLIC_SITE_URL || 'https://hgross.dev'
+const siteUrl = process.env.NUXT_PUBLIC_SITE_URL || 'https://portafolio-h-gross.vercel.app'
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
@@ -44,8 +44,10 @@ export default defineNuxtConfig({
       { label: 'Last Modified', width: '25%' },
     ],
     urls: [
+      'andreas-joyas',
       'uam-connect',
       'sistemapos-erp',
+      'systech-uam',
     ].map(slug => ({ loc: `/projets/${slug}`, _i18nTransform: true })),
   },
 

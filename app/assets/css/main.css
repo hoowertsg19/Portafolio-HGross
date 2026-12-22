@@ -112,9 +112,9 @@ html.lenis body {
 /* HERO — typography-driven. Neutral bg (cream light / dark dark), accent only via faint halo. */
 .project-hero {
   position: relative;
+  display: grid;
   width: 100%;
-  height: 65svh;
-  min-height: 460px;
+  min-height: max(65svh, 460px);
   overflow: hidden;
   background: var(--hero-bg);
   color: var(--hero-fg);
@@ -161,21 +161,20 @@ html.lenis body {
 }
 
 .project-hero-content {
-  position: absolute;
-  inset: 0;
+  position: relative;
   z-index: 3;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  padding: 0 1.25rem 3rem;
+  padding: 10.5rem 1.25rem 3rem;
+  width: 100%;
+  min-width: 0;
   max-width: 1280px;
   margin: 0 auto;
-  left: 0;
-  right: 0;
 }
 @media (min-width: 768px) {
   .project-hero-content {
-    padding: 0 2rem 4rem;
+    padding: 10.5rem 2rem 4rem;
   }
 }
 

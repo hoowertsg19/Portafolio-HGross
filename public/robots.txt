@@ -45,4 +45,4 @@ Allow: /
 User-agent: cohere-ai
 Allow: /
 
-Sitemap: https://hgross.dev/sitemap.xml
+Sitemap: https://portafolio-h-gross.vercel.app/sitemap.xml
